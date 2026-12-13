@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10172e">
+<title>借我一拍 · 时间回廊</title>
+<style>
+* {box-sizing:border-box}
+:root {
+  color-scheme:dark;
+  --background:#0c1329;--text:#f5f5ff;--soft:#b7c2df;--gold:#ffdb94;--edge:#c3ceff24;
+  --gap:clamp(16px,2.05vw,28px);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+body {
+  margin:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;
+  color:var(--text);background:
+    radial-gradient(ellipse at 18% 15%,#21345d99,transparent 60%),
+    radial-gradient(ellipse at 85% 78%,#372f5959,transparent 52%),var(--background);
+}
+body::before {
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.66;
+  background-image:radial-gradient(1px 1px at 16% 22%,#ffecba,transparent),radial-gradient(1.4px 1.4px at 63% 69%,#bacbffb3,transparent),radial-gradient(1px 1px at 87% 51%,#cbd4ff,transparent);
+  background-size:141px 157px,221px 149px,167px 193px;
+}
+#borrow-a-beat {
+  position:relative;width:min(1232px,94vw,calc(153svh + 134px));margin:auto;
+  padding:clamp(14px,3vh,36px) 0;
+}
+h1,h2,h3,p {margin:0}
+button,select {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button {
+  border-radius:13px;border:1px solid var(--edge);background:#ffffff08;
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:0 12px;font-weight:550;white-space:nowrap;user-select:none;
+  transition:background-color .14s,transform .12s,color .14s,border-color .14s;
+}
+button:disabled {opacity:.43;cursor:default}
+button:focus-visible,select:focus-visible {outline:3px solid #89e9ff;outline-offset:3px}
+.ico {width:1.22em;height:1.22em;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;pointer-events:none}
+.top,h1,.utilities,nav,.level-name,.timeline>div,footer,footer span {display:flex;align-items:center}
+.top {justify-content:space-between;gap:10px;margin:0 2px var(--gap)}
+h1 {font-size:clamp(23px,2.15vw,32px);letter-spacing:.1em;gap:11px;color:#ffefd0}
+.logo {width:1.46em;height:1.46em;color:var(--gold);filter:drop-shadow(0 0 12px #ffc77e55)}
+.utilities {gap:10px}
+.utilities button,#bb-hint {font-size:14px;background:#192440b3;color:#e3e9fa}
+#bb-sound {width:44px;padding:0;font-size:17px}
+#bb-sound[aria-pressed=true] {color:var(--gold)}
+#bb-sound[aria-pressed=true] .off,#bb-sound[aria-pressed=false] .on,.chooser {display:none}
+nav {gap:clamp(10px,2.3vw,35px);position:relative}
+nav:before {content:"";height:1px;background:#c3ceff3b;position:absolute;inset:50% 14px auto}
+nav button {position:relative;border-radius:50%;font-size:15px;width:40px;min-height:40px;padding:0;background:#192440;color:#bdc9e9;font-variant-numeric:tabular-nums}
+nav button[aria-current] {background:var(--gold);color:#28223a;border-color:#ffecc4;box-shadow:0 0 0 5px #ffd67912,0 0 20px #efb34920;font-weight:bold}
+nav button.done:not([aria-current]){color:#8fedde;border-color:#89f6e08c}
+.console {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,26%,322px);
+  border-radius:24px;overflow:hidden;border:1px solid var(--edge);background:#17213c;
+  box-shadow:0 22px 66px #060a1a57;
+}
+.stage {display:grid;grid-template-rows:minmax(0,1fr) 72px;min-width:0;background:#141f38}
+canvas {display:block;width:100%;min-width:0}
+#bb-world {
+  height:100%;min-height:0;aspect-ratio:auto;touch-action:manipulation;
+  object-fit:fill;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.timeline {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:0 var(--gap);border-top:1px solid var(--edge)}
+.timeline>div {font-size:14px;gap:6px;color:var(--soft);white-space:nowrap}
+.timeline b {color:var(--text);font-size:16px;font-variant-numeric:tabular-nums;font-weight:600}
+.timeline .ico {color:var(--gold)}
+.timeline div:last-child .ico {color:#82ede9}
+#bb-score {height:42px}
+.console {grid-template-rows:minmax(0,1fr);height:clamp(480px,min(48vw,100svh - 178px),626px)}
+.controls {
+  background:linear-gradient(160deg,#202e50,#182340 72%);border-left:1px solid var(--edge);
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  padding:var(--gap);min-width:0;
+}
+.guide {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:13px}
+.level-name {gap:12px}
+#bb-number {color:var(--gold);font-weight:600;font-size:14px;white-space:nowrap}
+#bb-title {font-size:24px;letter-spacing:.05em}
+#bb-hint {color:var(--gold);padding-inline:11px;gap:5px;min-height:38px}
+#bb-cue {grid-column:1/-1;color:#dfe6fc;font-size:16px;line-height:1.65;min-height:4.95em;text-wrap:pretty}
+#bb-cue[data-state=win] {color:var(--gold)}
+#bb-cue[data-state=error] {color:#ffc7b2}
+.pad {display:grid;align-self:center;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:min(100%,215px);gap:7px}
+.pad button {
+  background:linear-gradient(#364970,#2b3b60);padding:0;
+  border-radius:14px;border-color:#ffffff17;box-shadow:0 3px 0 #10192f,inset 0 1px #ffffff0f;
+  min-height:clamp(46px,6.35svh,57px);
+}
+.pad .ico {width:22px;height:22px;stroke-width:2.2}
+.pad .blocked:not(:disabled) {color:#92a0bd;background:#273654}
+[data-dir="1"],[data-dir="3"] {grid-column:2}
+[data-dir="1"] {grid-row:1}
+[data-dir="1"] svg {transform:rotate(-90deg)}
+[data-dir="2"] svg {transform:rotate(180deg)}
+[data-dir="2"],#bb-wait,[data-dir="0"] {grid-row:2}
+[data-dir="3"] svg {transform:rotate(90deg)}
+#bb-wait {background:#514a65;color:#ffdfa5;font-size:13px;flex-direction:column;gap:1px}
+#bb-wait .ico {width:17px;height:17px}
+.actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button {font-size:15px}
+#bb-keep,dialog button {
+  grid-column:1/-1;color:#372740;background:linear-gradient(#ffe3a9,#ffce80);
+  min-height:50px;font-size:17px;font-weight:650;box-shadow:0 3px 0 #a67148;border-color:#ffddac;
+}
+#bb-keep:disabled {color:#c1cbe2;background:#ffffff0e;border-color:#ffffff16;box-shadow:none;opacity:.65}
+#bb-keep:disabled kbd {display:none}
+#bb-keep:enabled kbd {background:#ffffff50;border-color:#5a353743}
+#bb-keep.ready {box-shadow:0 3px 0 #a67148,0 0 24px #ffc4703b}
+footer {justify-content:center;gap:22px;font-size:13px;color:#acbad9;margin-top:var(--gap)}
+footer span {gap:5px}
+footer i {height:14px;border-left:1px solid #ffffff42}
+kbd {line-height:1.55;font-weight:500;font-family:inherit;font-size:12px;display:inline-grid;place-items:center;min-width:23px;padding:1px 5px;border-radius:6px;border:1px solid #ffffff2e;background:#ffffff06}
+dialog {width:min(440px,92vw);border:1px solid #a3b3ea45;border-radius:22px;background:#192542;color:var(--text);padding:26px;max-height:90svh}
+dialog::backdrop {background:#05091bc9;backdrop-filter:blur(5px)}
+dialog h2 {font-size:22px;margin-bottom:12px}
+dialog h3 {font-size:16px;color:var(--gold);margin:18px 0 4px}
+dialog p {font-size:15px;color:#d4def6;line-height:1.65}
+dialog button {width:100%;margin-top:22px}
+@media (hover:hover) {
+  button:enabled:hover {filter:brightness(1.16);background-color:#344870;border-color:#e2eaff5c}
+  #bb-keep:enabled:hover,dialog button:hover {filter:brightness(1.05)}
+  nav button[aria-current]:hover {background:var(--gold)}
+}
+button:enabled:active,button.pressed:enabled {transform:translateY(2px);filter:brightness(1.22)}
+@media (max-width:1050px),(max-height:699px) {
+  :root {--gap:16px}
+  #borrow-a-beat {padding:12px 0}
+  .controls {gap:12px}
+  footer {gap:14px}
+  .guide {row-gap:9px}
+}
+@media (max-height:660px) {
+  footer {display:none}
+  .console {height:clamp(423px,100svh - 90px,563px)}
+  .pad button {min-height:43px}
+  .guide {row-gap:5px}
+  #bb-cue {font-size:15px;line-height:1.45;min-height:4.35em}
+  .actions {gap:7px}
+  #bb-keep {min-height:44px}
+  .stage {grid-template-rows:minmax(0,1fr) 54px}
+}
+@media (max-width:900px) {
+  .chooser {display:block}
+  select {border-radius:12px;border:1px solid var(--edge);background:#1f2d4c;padding:0 9px;min-height:44px;font-weight:600;font-size:16px}
+  nav,footer,#bb-help span,#bb-keep kbd {display:none}
+  .utilities {gap:6px}
+  .utilities button {width:44px;padding:0;font-size:17px}
+  .timeline {padding:0 12px;gap:6px}
+  .timeline>div,.timeline b {font-size:13px;gap:4px}
+}
+@media (max-width:800px) and (min-height:541px),(max-width:619px) {
+  #borrow-a-beat {width:min(96%,650px);padding:12px 0}
+  .console {display:block;height:auto;border-radius:18px}
+  .stage {display:block}
+  #bb-world {height:clamp(210px,min(78vw,100svh - 386px),440px)}
+  .top {margin:0 2px 12px;gap:6px}
+  h1 {font-size:21px;letter-spacing:.02em;gap:6px}
+  .logo {width:31px;height:31px}
+  .timeline {height:52px}
+  .controls {display:grid;grid-template-columns:1.18fr 1fr;gap:12px 16px;padding:14px 16px 17px;border-left:0;border-top:1px solid var(--edge);align-items:center}
+  .level-name,.timeline .ico {display:none}
+  .guide {grid-column:1/-1;min-height:52px}
+  #bb-cue {grid-area:1/1;font-size:15px;line-height:1.55;min-height:0}
+  #bb-hint {grid-area:1/2;min-height:44px}
+  .pad {justify-self:center;gap:6px}
+  .pad button {min-height:clamp(44px,6vh,56px)}
+  .actions {grid-template-columns:1fr;gap:8px}
+  .actions button {min-height:44px}
+  #bb-keep {min-height:48px;font-size:16px}
+}
+@media (max-width:450px) {
+  .controls {padding:12px;gap:10px 12px}
+  .guide {min-height:70px}
+  .timeline {padding-inline:9px}
+  select {padding:0 5px;font-size:15px}
+  #bb-sound,#bb-help {border-color:transparent;background:transparent}
+}
+@media (max-width:360px) {
+  .logo,#bb-wait svg {display:none}
+  .utilities {gap:0}
+  .controls {grid-template-columns:1.25fr 1fr;padding:10px;gap:8px}
+  .pad {gap:4px}
+}
+@media (max-width:619px) and (max-height:660px) {
+  #borrow-a-beat {padding:5px 0}
+  .top {margin-bottom:6px}
+  .timeline {height:40px}
+  #bb-world {height:clamp(178px,100svh - 362px,278px)}
+  #bb-cue {font-size:14px;line-height:1.45}
+  .guide {min-height:61px}
+}
+@media (max-width:360px) {
+  .actions button {font-size:14px;padding-inline:5px}
+  #bb-keep {font-size:14px;gap:4px}
+}
+@media (min-width:620px) and (max-height:540px) {
+  :root {--gap:9px}
+  #borrow-a-beat {width:min(97vw,calc(158svh + 98px));padding:4px 0}
+  .top {margin-bottom:7px}
+  .top h1 {font-size:20px}
+  .console {height:clamp(300px,100svh - 64px,472px);grid-template-columns:minmax(0,1fr) 214px;border-radius:16px}
+  .stage {grid-template-rows:minmax(0,1fr) 40px}
+  .timeline {padding:0 7px;gap:4px}
+  .timeline .ico,.level-name,#bb-help span,#bb-keep kbd,nav,#bb-wait svg {display:none}
+  .chooser {display:block}
+  .chooser select {font-size:15px;background:#1f2d4c;border:1px solid var(--edge);min-height:40px;border-radius:9px;padding:0 5px}
+  .timeline>div,.timeline b {font-size:13px}
+  .controls {padding:8px 10px;gap:6px}
+  .pad {gap:4px;width:170px}
+  .pad button {min-height:clamp(38px,10svh,47px);border-radius:9px}
+  .guide {column-gap:6px}
+  #bb-cue {grid-area:1/1;font-size:13px;min-height:0;line-height:1.39}
+  #bb-hint {grid-area:1/2;padding:0 4px;min-width:40px;min-height:40px;font-size:13px}
+  #bb-hint svg {display:none}
+  .actions {gap:6px}
+  .actions button,#bb-keep {min-height:38px;font-size:14px}
+}
+@media (prefers-reduced-motion: reduce) {
+  button {transition:none}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="light" viewBox="0 0 24 24"><path d="M9 17c0-4-4-3-4-9a7 7 0 1 1 14 0c0 6-4 5-4 9zM10 21h4"/></symbol>
+  <symbol id="wait" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 11l7 6M4 11h10q7 0 7 8"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M12 5 2 12l10 7V5Zm10 0-10 7 10 7V5Z"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5q-1.6 1-1.6 2.5m0 3h.01"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="ghost" viewBox="0 0 24 24"><path d="M4 20V10a8 8 0 0 1 16 0v10l-4-2.5-4 3-4-3zM9 10v2m6-2v2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<main id="borrow-a-beat">
+  <header class="top">
+    <h1>
+      <svg class="logo" viewBox="0 0 46 46" aria-hidden="true">
+        <path fill="currentColor" d="M27 4A18.5 18.5 0 1 0 42 29 16.8 16.8 0 0 1 27 4"/>
+        <path fill="currentColor" d="M33 4q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10M43 1q.4 4 4 5-4 .5-4 5-.6-4-4-5 3.5-1 4-5"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.5" d="M10 23C-22 51 52 24 44 18"/>
+      </svg>
+      借我一拍
+    </h1>
+    <nav id="bb-stages" aria-label="选择关卡"></nav>
+    <div class="chooser"><select id="bb-level" aria-label="选择关卡"></select></div>
+    <div class="utilities">
+      <button id="bb-sound" aria-label="音效" aria-pressed="false" title="开启音效">
+        <svg class="ico"><use href="#speaker"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M17 8q4 4 0 8m3-11q6 7 0 14"/></svg>
+      </button>
+      <button id="bb-help" aria-label="玩法说明" aria-haspopup="dialog"><svg class="ico"><use href="#help"/></svg><span>玩法说明</span></button>
+    </div>
+  </header>
+  <div class="console">
+    <section class="stage" aria-label="时间回廊">
+      <canvas id="bb-world" role="img" aria-label="时间回廊"></canvas>
+      <div class="timeline">
+        <div><svg class="ico"><use href="#pulse"/></svg>节拍 <b id="bb-beat"></b></div>
+        <canvas id="bb-score" role="img" aria-label="节拍与踏板时间谱"></canvas>
+        <div><svg class="ico"><use href="#ghost"/></svg>残影 <b id="bb-shade"></b></div>
+      </div>
+    </section>
+    <section class="controls" aria-label="游戏操作">
+      <div class="guide">
+        <div class="level-name"><span id="bb-number"></span><h2 id="bb-title"></h2></div>
+        <button id="bb-hint" title="提示 (H)"><svg class="ico"><use href="#light"/></svg>提示</button>
+        <p id="bb-cue" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="pad" role="group" aria-label="移动或等待">
+        <button data-dir="1" aria-label="向上" title="向上 (↑ / W)"><svg class="ico"><use href="#arrow"/></svg></button>
+        <button data-dir="2" aria-label="向左" title="向左 (← / A)"><svg class="ico"><use href="#arrow"/></svg></button>
+        <button id="bb-wait" data-dir="4" title="等一拍 (空格)"><svg class="ico"><use href="#wait"/></svg>等一拍</button>
+        <button data-dir="0" aria-label="向右" title="向右 (→ / D)"><svg class="ico"><use href="#arrow"/></svg></button>
+        <button data-dir="3" aria-label="向下" title="向下 (↓ / S)"><svg class="ico"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="actions">
+        <button id="bb-keep"><svg class="ico"><use href="#replay"/></svg><span>留影倒带</span><kbd>R</kbd></button>
+        <button id="bb-undo" title="撤销一步，包括倒带 (Z)"><svg class="ico"><use href="#back"/></svg>撤销</button>
+        <button id="bb-reset" title="重来本关"><svg class="ico"><use href="#reset"/></svg>重来</button>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <span>点击地砖自动寻路</span><i></i><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移动</span>
+    <span><kbd>空格</kbd> 等一拍</span><span><kbd>R</kbd> 留影倒带</span><span><kbd>Z</kbd> 撤销</span><span><kbd>H</kbd> 提示</span>
+  </footer>
+  <dialog id="bb-rules" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">怎样穿过星门</h2>
+    <p>带红围巾的小兔要走进金色出口。每走一格或等一次，时间前进一拍。停下来思考不消耗节拍。</p>
+    <h3>踩住踏板，打开同图案的门</h3>
+    <p>门亮起后，下一拍就能进入。离开踏板，门就会关闭。已经站在门里的小兔仍可以走出去。</p>
+    <h3>留影倒带，和过去的自己配合</h3>
+    <p>倒带会回到起点，留下的残影会逐拍重走你的路线，最后停在原地。撤销可以跨过倒带，回去改路线。</p>
+    <h3>控制时间</h3>
+    <p>点击地砖自动行走，途中会等门开启。再点目标即可停下。用方向键能逐格移动。节拍谱上的图案表示那一拍亮起的踏板。</p>
+    <form method="dialog"><button autofocus>继续游戏</button></form>
+  </dialog>
+</main>
+<script>
+(() => {
+'use strict';
+const levels = [
+  { name:'初见', limit:10, cap:1, map:[
+    '##a###E',
+    '##.###.',
+    '#....A.',
+    'S.#####'
+  ]},
+  { name:'时差', limit:10, cap:1, map:[
+    'a..####',
+    '##.##.E',
+    '##.#..#',
+    '##S.A##'
+  ]},
+  { name:'接棒', limit:12, cap:2, map:[
+    '##.b###',
+    '##A###E',
+    '##.###.',
+    'S...B..',
+    '.######',
+    '.a#####'
+  ]},
+  { name:'流星', limit:10, cap:1, map:[
+    '##a..b##',
+    '##.#####',
+    'S...A.##',
+    '#####B.E'
+  ]},
+  { name:'折返', limit:12, cap:1, map:[
+    '#a..##',
+    '#.#b##',
+    'S.###E',
+    '.###A.',
+    '.A.B.#'
+  ]},
+  { name:'重逢', limit:12, cap:2, map:[
+    '######c##',
+    '####a..#E',
+    '#b##.###.',
+    '#.A.S###A',
+    '####.###.',
+    '####...BC'
+  ]}
+];
+const names = ['向右','向上','向左','向下','等一拍','留影倒带'];
+const sigils = ['月','星','日'];
+const pos = (path,t) => path[Math.min(t,path.length-1)];
+const last = list => list[list.length-1];
+function compile(level) {
+  const rows = level.map, w = rows[0].length, h = rows.length, cells = rows.join('');
+  const start = cells.indexOf('S'), end = cells.indexOf('E');
+  const ids = Array.from(cells,(_,i)=>i).filter(i=>cells[i]!=='#');
+  const plate = [], gate = [], edges = [];
+  for (const i of ids) {
+    plate[i] = ({a:1,b:2,c:4})[cells[i]] || 0;
+    gate[i] = ({A:1,B:2,C:4})[cells[i]] || 0;
+    edges[i] = [i+1,i-w,i-1,i+w,i].map((j,d)=>
+      !ids.includes(j) || (d===0 && !(j%w)) || (d===2 && !(i%w)) ? -1 : j);
+  }
+  const dist = Array(cells.length).fill(Infinity), q = [end];
+  dist[end]=0;
+  for (const i of q) for (const j of edges[i]) if(j>=0 && dist[j]===Infinity) {
+    dist[j]=dist[i]+1; q.push(j);
+  }
+  return {...level,w,h,cells,start,end,ids,plate,gate,edges,dist};
+}
+const boards = levels.map(compile);
+function lit(b,ghosts,t,hero) {
+  let mask = b.plate[hero] || 0;
+  for (const p of ghosts) mask |= b.plate[pos(p,t)];
+  return mask;
+}
+function legal(b,ghosts,i,t,j) {
+  return t<b.limit && j>=0 && (i===j || !b.gate[j] || !!(b.gate[j] & lit(b,ghosts,t,i)));
+}
+// 每拍从最新的角色往前推。轮到某人时，能为他开门的所有前人都还在上一拍。
+function solve(b,ghosts,path) {
+  const prefix=path.length-1, {limit,cap,start,end,gate,plate,dist,edges}=b;
+  let best=Infinity, walks=Infinity, advice=-1;
+  for (let extra=0; extra<=cap-ghosts.length; extra++) {
+    // 每人 6 位位置 + 1 位停留。代价按总拍数、移动次数、首个动作排序。
+    let key=0;
+    for (let k=0;k<=extra;k++) key|=start<<(7*k);
+    let layer=new Map([[key,0]]);
+    for (let t=0;t<limit && layer.size;t++) {
+      const past=lit(b,ghosts,t);
+      for (let k=extra;k>=0;k--) {
+        const shift=7*k, future=k===extra, fixed=k===0 && t<prefix, first=k===0 && t===prefix;
+        const next=new Map();
+        for (const [state,value] of layer) {
+          const i=(state>>shift)&63, stopped=state&(64<<shift);
+          const cost=value>>9;
+          if(cost>=best) continue;
+          if(future && (dist[i]+t>limit || cost+Math.max(0,dist[i]-(fixed?prefix-t:0))>best)) continue;
+          if(fixed || stopped) {
+            const id=fixed ? (state & ~127) | path[t+1] : state;
+            if(!next.has(id) || next.get(id)>value) next.set(id,value);
+            continue;
+          }
+          const base=state&~(127<<shift);
+          if(!future && t>0 && (plate[i] || first)) {
+            const id=state|(64<<shift), v=first ? value+5 : value;
+            if(!next.has(id) || next.get(id)>v) next.set(id,v);
+          }
+          let mask=past;
+          for(let l=0;l<=k;l++) mask|=plate[(state>>(l*7))&63];
+          for(let d=0;d<5;d++) {
+            const j=edges[i][d];
+            if(j<0 || (j!==i && gate[j] && !(mask & gate[j]))) continue;
+            const v=value+512+(d===4?0:8)+(first?d:0);
+            if(j===end) {
+              if(future && (cost+1<best || (cost+1===best && (v>>3)<walks))) {
+                best=cost+1;
+                walks=v>>3;
+                advice=extra && t<=prefix ? 5 : v&7;
+              }
+              continue;
+            }
+            if(future && (dist[j]+t+1>limit || cost+1+dist[j]>best)) continue;
+            const id=base|(j<<shift);
+            if(!next.has(id) || next.get(id)>v) next.set(id,v);
+          }
+        }
+        layer=next;
+      }
+    }
+  }
+  return {cost:best,action:advice};
+}
+// 模型结束
+
+const root=document.getElementById('borrow-a-beat');
+const el=id=>root.querySelector('#bb-'+id);
+const select=el('level'), sound=el('sound'), field=el('world'), score=el('score');
+const ctx=field.getContext('2d'), strip=score.getContext('2d');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const scene=document.createElement('canvas'), ink=scene.getContext('2d');
+let lvl=0,b=boards[0],echoes=[],route=[b.start],records=[],par=[];
+let W=1000,H=550,size,rowHeight,x0,y0;
+let hovered=-1,highlight=-1,anim=null,frame,walking=[],timer,destination=-1;
+const now=()=>route.length-1, hero=()=>last(route), won=()=>hero()===b.end;
+const spent=()=>echoes.reduce((s,p)=>s+p.length-1,now());
+const cast=()=>[...echoes.map(p=>pos(p,now())),hero()];
+const at=i=>[x0+i%b.w*size,y0+Math.floor(i/b.w)*rowHeight];
+const bitIndex=bit=>bit===1?0:bit===2?1:2;
+const tau=2*Math.PI;
+function rng(seed) {
+  return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+}
+function line(c,pts,color,width=1) {
+  c.beginPath(); c.moveTo(pts[0],pts[1]);
+  for(let j=2;j<pts.length;j+=2)c.lineTo(pts[j],pts[j+1]);
+  c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+function poly(c,pts,color) {
+  c.beginPath(); c.moveTo(pts[0],pts[1]);
+  for(let j=2;j<pts.length;j+=2)c.lineTo(pts[j],pts[j+1]);
+  c.closePath(); c.fillStyle=color;c.fill();
+}
+function oval(c,x,y,rx,ry,fill,stroke,width=1) {
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function box(c,x,y,w,h,r,fill) {
+  c.beginPath(); c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
+}
+function fade(c,y,h,...colors) {
+  const g=c.createLinearGradient(0,y,0,h);
+  colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+}
+function glow(c,x,y,r,color) {
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
+}
+function star(c,x,y,r,col,wide=.76) {
+  c.save();c.translate(x,y);c.scale(r*wide,r);
+  c.beginPath(); c.moveTo(0,-1);
+  c.quadraticCurveTo(.09,-.09,1,0);c.quadraticCurveTo(.09,.09,0,1);
+  c.quadraticCurveTo(-.09,.09,-1,0);c.quadraticCurveTo(-.09,-.09,0,-1);
+  c.fillStyle=col;c.fill();c.restore();
+}
+const pal={
+  sky:['#233c77','#547bc1','#e79fae','#ffcf98','#7379ad','#373d76'],
+  paper:'#fff9dc', white:'#fffdf6', gold:'#ffcd60',
+  sun:'#ffedaf', shade:'#283566', dark:'#151c41',
+  cloud:'#ffd2bb', mist:'#f5b4ad', distant:'#977ca0',
+  rock:'#514f84', ridge:'#2e396a',
+  stone:'#aaa6c0', edge:'#ddd1c7', floor:'#f4e8d3',
+  moss:'#36918e', leaf:'#8ac4a7',
+  red:'#e14b42',ghost:'#5af6ff',ghost2:'#d0a9ff'
+};
+const colors=['#42e4e8','#fa79ae','#ffbd39'];
+function sky(c) {
+  const r=rng(11294+lvl*29),p=pal;
+  c.fillStyle=fade(c,0,H,...p.sky);c.fillRect(0,0,W,H);
+  const mx=125+lvl*9, my=H*.224;
+  glow(c,mx,my,205,p.sun+'4d');
+  for(let k=0;k<160;k++){
+    const x=r()*W,y=r()*.56*H,rad=r();
+    if(rad>.93)star(c,x,y,3+r()*5,p.white+'dd');
+    else oval(c,x,y,.45+rad,.45+rad,p.white+(r()<.5?'80':'c9'));
+  }
+  c.save();c.translate(mx,my); c.rotate(-.28);
+  oval(c,0,0,114,114,null,p.paper+'47',1);
+  oval(c,0,0,85,85,null,p.paper+'36',1.2);
+  line(c,[-330,0,370,0],p.white+'26',1);
+  for (const a of [.64,1.87,3.36,4.72,5.77])star(c,114*Math.cos(a),114*Math.sin(a),6,p.paper);
+  const moon=57+H*.017;
+  glow(c,0,0,moon*1.8,p.gold+'6e');
+  oval(c,0,0,moon,moon,fade(c,-moon,moon,p.white,p.sun));
+  for(let k=0;k<34;k++){
+    const y=r()*moon*1.8-moon*.9,dx=Math.sqrt(moon*moon-y*y)*.9,x=(r()*2-1)*dx;
+    oval(c,x,y,Math.min(dx-Math.abs(x),r()*9),r()*2,p.gold+'47');
+  }
+  c.restore();
+  for(const [x,y,l] of [[420,.14,154],[730,.24,242],[345,.36,150],[848,.085,116]]) {
+    const g=c.createLinearGradient(x,y*H,x+l,y*H-l*.33);
+    g.addColorStop(0,p.paper+'dd');g.addColorStop(1,p.white+'00');
+    line(c,[x,y*H,x+l,y*H-l*.33],g,1.75);star(c,x,y*H,4.8,p.paper);
+  }
+  // 层云和远处的钟塔
+  function cloud(x,y,w,h,color,rim){
+    c.save();c.translate(x,y);c.scale(w,h);
+    const bumps=[];
+    for(let j=0;j<14;j++) {
+      const u=j/13;bumps.push([u,0,.07+r()*.075,(.2+r()*.73)*Math.sin(u*3.14)+.06]);
+    }
+    for (const offset of [-.05,0]){
+      for(const [u,v,rx,ry] of bumps) oval(c,u,v+offset,rx,ry,offset?rim:color);
+    }
+    c.restore();
+  }
+  for(let j=0;j<17;j++){
+    const y=(.22+r()*.32)*H;
+    cloud(r()*1100-190,y,80+r()*164,3+r()*12,p.cloud+'80',p.sun+'33');
+  }
+  for (let i=0;i<3;i++){
+    const y=H*(.49+i*.18);
+    for(let j=-1;j<6;j++)cloud(j*210,y+r()*30,252,42+r()*39,[p.cloud,p.mist,p.distant][i],p.sun+'80');
+  }
+  function spire(x,y,s,fg) {
+    c.save();c.translate(x,y);c.scale(s,s);
+    const col=fg?p.ridge:p.distant;
+    box(c,-19,0,38,224,1,col);
+    box(c,-24,-5,48,10,2,col);
+    box(c,-12,-38,24,36,0,col);
+    poly(c,[-20,-38,0,-93,19,-38],col);
+    line(c,[0,-105,0,-70],col,2);oval(c,0,-105,2,2,p.sun);
+    for(let j=-1;j<=1;j++)box(c,j*8-1,-28,2.8,12,1,p.sun);
+    for(let j=0;j<3;j++)box(c,-12+j*10,19,4,48,2,p.dark+'36');
+    c.restore();
+  }
+  for(let side=0;side<2;side++) {
+    c.save(); if(side){c.translate(W,0);c.scale(-1,1)}
+    const y=H*(side?.57:.52);
+    for(let j=0;j<5;j++)spire(10+j*64,y+r()*95,.35+r()*.65,false);
+    for(let layer=0;layer<2;layer++){
+      const ridge=[-10,H];
+      for(let x=-10;x<=645;x+=14)ridge.push(x,y+layer*H*.2+Math.sin(x*.016+layer)*31+x*.48-35*r());
+      poly(c,ridge.concat([645,H+240,-10,H+240]),layer?p.ridge:p.rock);
+    }
+    spire(36,y+51,side?.88:1.14,true);
+    spire(84,y+108,.65,true);
+    for(let j=0;j<7;j++){
+      const x=25+j*37,base=y+99+j*15;
+      box(c,x,base,29,170,2,p.ridge);
+      for(let k=0;k<6;k++) if(r()>.5)box(c,x+6+k%3*7,base+12+Math.floor(k/3)*14,3,8,1,p.sun+'bd');
+    }
+    c.restore();
+  }
+  for(let j=-1;j<6;j++)cloud(208*j,H*(1+r()*.09),230,50+r()*68,p.shade,p.rock);
+  for(let j=0;j<85;j++){
+    const x=r()*W,y=H*(.48+r()*.5);
+    oval(c,x,y,1.2,1.8,p.gold+'ca');if(j%5===0)glow(c,x,y,9,p.gold+'80');
+  }
+}
+// 场景背景
+
+function platform(c) {
+  const p=pal, r=rng(lvl*73+109);
+  for(const i of b.ids) {
+    const [x,y]=at(i);
+    c.save();c.translate(x,y);c.scale(size/100,rowHeight/74);
+    oval(c,0,28,53,34,p.dark+'55');
+    if(b.edges[i][3]<0) {
+      const d=48+r()*28;
+      box(c,-43,2,86,d,4,p.ridge);
+      box(c,-36,12,72,d,3,p.shade);
+      for(let k=0;k<4;k++) {
+        const u=k*18-35, j=r()*25;
+        poly(c,[u,46,u+17,46,u+17,d+4+j,u+7,d+12+j,u,d+6+j],k%2?p.ridge:p.rock);
+        line(c,[u,50,u,d+6+j],p.dark,1.5);
+      }
+      poly(c,[-45,49,-42,60,0,73,42,60,45,49],p.dark+'7a');
+      line(c,[-39,58,0,68,39,58],p.stone,1.25);
+      star(c,0,68,5,p.gold);
+      if(r()<.48){
+        const u=r()*54-27;
+        line(c,[u,67,u,116],p.gold+'bd',1);
+        star(c,u,114,5,p.sun);glow(c,u,114,11,p.gold+'98');
+      }
+    }
+    box(c,-50,-30,100,86,6,p.dark);
+    box(c,-49,-30,98,81,5,p.stone);
+    box(c,-49,36,98,4,1,p.rock);
+    if(b.edges[i][3]<0 && r()<.85){
+      for(let j=0;j<3;j++){
+        const x=r()<.5?-38+r()*20:38-r()*18,h=r()*42+9;
+        for(let t=0;t<h;t+=5){
+          oval(c,x+Math.sin(t*.2)*3,43+t,4,5,p.moss);
+          oval(c,x+Math.sin(t*.2)*3-2,42+t,2,2,p.leaf);
+        }
+      }
+    }
+    c.restore();
+  }
+  for(const i of b.ids){
+    const [x,y]=at(i);c.save();c.translate(x,y);c.scale(size/100,rowHeight/74);
+    box(c,-50,-37,100,74,5,p.rock);
+    box(c,-48,-35,96,71,5,p.edge);
+    box(c,-48,-35,96,67,5,fade(c,-35,32,p.paper,p.floor));
+    line(c,[-43,28,-43,-30,43,-30],p.white,2);
+    line(c,[-41,27,42,27,42,-29],p.stone+'94',1);
+    for(let j=0;j<5;j++) {
+      const x=r()*64-32,y=r()*42-21;
+      oval(c,x,y,r()*6+1,r()*2+.5,p.stone+'42');
+    }
+    if(i===b.start){
+      for(const a of [21,27])oval(c,0,0,a,a*.74,null,p.rock,1.7);
+      for(const d of [-1,1])star(c,29*d,0,6,p.rock);
+    } else if(!b.plate[i] && !b.gate[i] && i!==b.end){
+      poly(c,[-5,0,0,-3.5,5,0,0,3.5],p.stone);
+      if(b.edges[i][1]===-1 && r()<.6){
+        for(let j=0;j<10;j++){
+          const x=22+r()*20,y=r()*9-30;
+          poly(c,[x-2,y,x+r()*13-6,y-6-r()*10,x+2,y],r()>.5?p.moss:p.leaf);
+        }
+      }
+    }
+    c.restore();
+  }
+}
+function sign(c,k,x,y,r,col) {
+  c.save(); c.translate(x,y);c.scale(r,r);
+  if(k===0){
+    c.rotate(-.5);
+    c.beginPath(); c.arc(0,0,1,-1.17,1.17,true);
+    c.bezierCurveTo(-.64,.56,-.64,-.56,.39,-.92);
+    c.fillStyle=col; c.fill();
+  }else if(k===1){
+    star(c,0,0,1.2,col,.95);star(c,.73,-.78,.31,col);
+  }else{
+    oval(c,0,0,.59,.59,col);
+    for(let n=0;n<8;n++){c.rotate(tau/8);line(c,[0,.81,0,1.12],col,.17)}
+  }
+  c.restore();
+}
+function pad(c,k,on) {
+  const p=pal, col=colors[k];
+  oval(c,0,4,37,26,p.rock);
+  oval(c,0,0,37,26,p.dark,col,3);
+  oval(c,0,0,30,21,on?col:p.shade,col,1.5);
+  sign(c,k,0,0,16,on?p.dark:col);
+  if(on){
+    glow(c,0,0,64,col+'bf');
+    oval(c,0,1,44,31,null,col,3);
+    for(const d of [-1,1])star(c,39*d,-12,8,col);
+  }
+}
+function barrier(c,k,on) {
+  const p=pal,col=colors[k];
+  oval(c,0,3,42,26,p.ridge);
+  oval(c,0,0,42,26,p.dark,col,2);
+  if(on){
+    oval(c,0,0,33,20,col);
+    sign(c,k,0,-1,13,p.dark);
+    glow(c,0,0,51,col+'ab');
+  } else {
+    box(c,-36,-37,72,56,7,p.dark);
+    box(c,-34,-46,68,57,7,p.ridge);
+    box(c,-30,-42,60,50,5,p.dark);
+    for(let j=-1;j<=1;j++)box(c,18*j-2,-40,4,49,2,col);
+    oval(c,0,-14,21,21,p.dark,col,2);
+    sign(c,k,0,-14,14,col);
+  }
+  for(const d of [-1,1]) {
+    const h=on?14:56,x=d*36;
+    box(c,x-6,14-h,12,h,3,p.shade);
+    box(c,x-5,15-h,10,7,2,col);
+    star(c,x,16-h,7,p.white);
+  }
+}
+// 机关
+
+function portal(c) {
+  const p=pal;
+  glow(c,0,-24,83,p.gold+'aa');
+  oval(c,0,7,40,23,p.rock);oval(c,0,2,40,22,p.sun);
+  oval(c,0,1,34,18,p.shade,p.gold,3);
+  oval(c,0,-23,26,41,fade(c,-63,18,p.sun,p.gold,p.white),p.rock,6);
+  oval(c,0,-23,25,40,null,p.white,2.5);
+  oval(c,0,-23,32,47,null,p.gold,2.3);
+  oval(c,0,-23,18,34,fade(c,-57,12,p.gold,p.white));
+  star(c,0,-71,14,p.shade);star(c,0,-71,11,p.sun);
+  for(const d of [-1,1]) {
+    box(c,d*30-5,-24,10,35,2,p.rock);
+    box(c,d*30-5,-23,10,7,1,p.gold);
+    star(c,d*30,-30,10,p.white);
+  }
+  star(c,0,-24,14,p.white);
+  glow(c,0,-22,50,p.white+'88');
+}
+// 终点
+
+function bunny(c,ghost,facing,jump) {
+  const p=pal, col=ghost===1?p.ghost:p.ghost2;
+  const outline=ghost?p.dark:p.shade,fur=ghost?col:p.white;
+  c.save();
+  oval(c,0,9,24-jump*4,7,p.dark+'68');
+  c.translate(0,6-17*jump);c.scale(facing,1);
+  if(ghost){c.globalAlpha=.88;glow(c,0,-26,56,col+'b8')}
+  const scarf=ghost?p.rock:p.red;
+  const flap=6*jump;
+  poly(c,[-12,-22,-27,-21,-42,-29-flap,-39,-20-flap,-46,-17-flap,-30,-10-flap,-9,-15],outline);
+  poly(c,[-12,-20,-28,-18,-40,-26-flap,-37,-19-flap,-42,-17-flap,-30,-13-flap,-10,-16],scarf);
+  oval(c,-9,-1,7,5,outline);oval(c,10,-2-jump*3,7,5,outline);
+  oval(c,0,-12,15,13,fur,outline,2.6);
+  oval(c,0,-10,8,7,ghost?p.white:p.edge);
+  oval(c,0,-21,17,7,scarf,outline,2.4);
+  for(const d of [-1,1]){
+    c.save();c.translate(d*10,-50);c.rotate(d*.17-.1-jump*.22);
+    oval(c,0,-7,6.4,16,fur,outline,2.6);
+    oval(c,0,-8,2.6,10,ghost?p.white:p.cloud);c.restore();
+  }
+  oval(c,1,-36,21.5,17.5,fur,outline,2.9);
+  oval(c,5,-34,15.8,11.3,p.dark);
+  for(const x of [-1,12]){
+    oval(c,x,-34,2.25,4.1,ghost?col:p.white);
+    oval(c,x+1,-35.6,.9,1.2,p.sun);
+  }
+  oval(c,1,-20,4.1,4.1,p.gold,outline,1.4);
+  if(ghost) {
+    c.globalAlpha=.88;
+    for(const d of [-1,1])star(c,28*d,-44+10*d,6,p.white);
+  }
+  c.restore();
+}
+function ribbon(c,path,t,col) {
+  c.save();c.lineJoin='round';c.lineCap='round';
+  const pts=path.slice(Math.min(t,path.length-1)).flatMap(at);
+  if(pts.length>2){
+    c.setLineDash([.066*size,.093*size]);
+    line(c,pts,pal.shade+'b5',.06*size);
+    line(c,pts,col,.034*size);
+  }
+  c.restore();
+}
+function drawTarget(c) {
+  if(won())return;
+  const target=destination>=0?destination:hovered;
+  const plan=target>=0 ? (walking.length?{moves:walking}:pathTo(target)) : null;
+  if(plan?.moves?.length){
+    let i=hero();
+    for(const d of plan.moves){
+      if(d===4)continue;
+      i=b.edges[i][d];
+      if(b.plate[i]||b.gate[i]||i===b.end)continue;
+      const [x,y]=at(i);
+      oval(c,x,y,size*.067,size*.067,pal.gold,pal.shade,size*.021);
+    }
+  }
+  let mark=highlight;
+  if(mark<0 && target>=0 && target!==hero())mark=plan?.blocked??target;
+  if(mark<0 && !lvl && !now()) {
+    if(!echoes.length)mark=b.cells.indexOf('a');
+    else if(pathTo(b.end).moves)mark=b.end;
+  }
+  if(mark<0||mark===hero())return;
+  const [x,y]=at(mark),r=size*.5, color=plan?.error?'#ff9381':pal.gold;
+  c.save();
+  c.translate(x,y);c.lineCap='round';c.lineJoin='round';
+  const dy=rowHeight*.43;
+  for(const dx of [-1,1])for(const sign of [-1,1]){
+    const pts=[dx*r*.65,sign*dy,dx*r*.91,sign*dy,dx*r*.91,sign*dy*.57];
+    line(c,pts,pal.shade,r*.12);line(c,pts,color,r*.065);
+  }
+  c.restore();
+}
+function paint(f=1) {
+  const c=ctx,p=pal,active=lit(b,echoes,now(),hero());
+  c.drawImage(scene,0,0,W,H);
+  const ease=f*f*(3-2*f), jump=Math.sin(f*Math.PI);
+  for(const i of b.ids) {
+    const [x,y]=at(i);
+    if(i===hovered || i===highlight){
+      c.save();c.translate(x,y);c.scale(size/100,rowHeight/74);
+      box(c,-47,-34,94,68,4,i===highlight?p.gold+'b3':p.white+'ab');
+      if(i===highlight) {
+        c.strokeStyle=p.red;c.lineWidth=3.4;c.stroke();
+      }
+      c.restore();
+    }
+  }
+  echoes.forEach((path,k)=>ribbon(c,path,now(),k?p.ghost2:p.ghost));
+  for(const i of b.ids) {
+    const [x,y]=at(i);
+    c.save();c.translate(x,y);c.scale(size/100,size/100);
+    const a=b.plate[i], g=b.gate[i];
+    if(a)pad(c,bitIndex(a),active&a);
+    if(g)barrier(c,bitIndex(g),active&g);
+    if(i===b.end)portal(c);
+    c.restore();
+  }
+  drawTarget(c);
+  const to=cast(), final=won() && lvl===boards.length-1;
+  const actors=to.map((i,k)=>{
+    const player=k===to.length-1, walk=player?route:echoes[k];
+    const prev=anim?.from[k]??i;
+    const [x,y]=at(i), [u,v]=at(prev);
+    const rewind=anim?.kind==='rewind', arrival=anim?.kind==='win';
+    const z=arrival?Math.min(1,f*4):ease;
+    let px=u+(x-u)*z,py=v+(y-v)*z,leap=arrival?Math.sin(z*Math.PI):jump;
+    const same=to.filter(j=>j===i).length;
+    const index=to.slice(0,k).filter(j=>j===i).length;
+    let scale=same>1?.86:1;
+    if(same>1)px+=(index-(same-1)/2)*size*.285;
+    if(rewind){py-=Math.sin(Math.PI*f)*size*.6;scale*=1-jump*.4}
+    if(final && !player) {
+      const [gx,gy]=at(b.end), v=arrival?Math.max(0,Math.min(1,(f-.26)*1.56)):1;
+      px+=(gx+(k===0?-.46:.46)*size-px)*v;
+      py+=(gy+size*.13-py)*v-Math.sin(v*Math.PI)*size;
+      scale=1-.2*v;
+    }
+    const previous=pos(walk,Math.max(0,now()-1));
+    const facing=i%b.w<previous%b.w ? -1:1;
+    return {px,py,k,scale,facing,player,leap:i===prev && !player?0:leap};
+  }).sort((a,b)=>a.py-b.py || a.k-b.k);
+  for(const a of actors) {
+    const z=size/100*a.scale;
+    c.save();c.translate(a.px,a.py);c.scale(z,z);
+    bunny(c,a.player?0:a.k+1,a.facing,a.leap);c.restore();
+  }
+  if(won()) {
+    const [x,y]=at(b.end), rand=rng(555);
+    const t=anim?.kind==='win'?f:1;
+    for(let j=0;j<52;j++){
+      const a=rand()*tau,rad=(.35+rand())*size*t;
+      star(c,x+Math.cos(a)*rad,y+Math.sin(a)*rad-.33*size,rand()*size*.084,j%2?p.white:p.gold);
+    }
+  }
+}
+function animate(from,kind) {
+  cancelAnimationFrame(frame);
+  if(reduce.matches){anim=null;paint();return}
+  const ms=kind==='win'?1020:kind==='rewind'?460:168, start=performance.now();
+  anim={from,kind};
+  function tick(t) {
+    const u=Math.min(1,Math.max(0,(t-start)/ms));
+    paint(u);
+    if(u<1)frame=requestAnimationFrame(tick);
+    else anim=null;
+  }
+  tick(start);
+}
+// 角色动画
+
+function fit(canvas,logical) {
+  const scale=Math.min(3,window.devicePixelRatio||1);
+  canvas.width=Math.round(canvas.clientWidth*scale);
+  canvas.height=Math.round(canvas.clientHeight*scale);
+  const factor=canvas.width/logical;
+  canvas.getContext('2d').setTransform(factor,0,0,factor,0,0);
+  return canvas.height/factor;
+}
+function layout() {
+  if(!field.clientWidth || !score.clientWidth)return;
+  H=fit(field,W);
+  scene.width=field.width;scene.height=field.height;
+  ink.setTransform(scene.width/W,0,0,scene.width/W,0,0);
+  const ratio=H>640?.84:.73;
+  size=Math.min((field.clientWidth<540?910:856)/b.w,(H-34)/((b.h-1)*ratio+1.88),166);
+  rowHeight=size*ratio;
+  x0=(W-size*(b.w-1))/2;
+  y0=(H-rowHeight*(b.h-1))/2+.014*size;
+  sky(ink);platform(ink);paint();rhythm();
+}
+// 自适应布局
+
+function rhythm() {
+  const w=score.clientWidth;
+  if(!w)return;
+  const h=fit(score,w),c=strip,n=b.limit+1, dx=w/n,cy=h/2;
+  const r=Math.min(h*.315,dx*.41),desc=[];
+  const fg=getComputedStyle(root).color;
+  c.save(); c.globalAlpha=.19;
+  line(c,[dx*.5,cy,w-.5*dx,cy],fg,1.6);c.restore();
+  if(now())line(c,[dx*.5,cy,dx*(now()+.5),cy],pal.gold,2);
+  for(let t=0;t<n;t++){
+    const x=(t+.5)*dx, mask=lit(b,echoes,t,t<=now()?route[t]:undefined);
+    if(t===now())oval(c,x,cy,r+1,r+1,pal.dark,pal.gold,1.8);
+    if(mask){
+      const spots=[0,1,2].filter(k=>mask&(1<<k));
+      desc.push('第'+t+'拍'+spots.map(k=>sigils[k]).join('、'));
+      for(const [j,k] of spots.entries()){
+        const radius=Math.min(r*.82,h*.46/spots.length),y=cy+(j-(spots.length-1)/2)*radius*2;
+        oval(c,x,y,radius,radius,pal.dark);
+        sign(c,k,x,y,radius*.74,colors[k]);
+      }
+    }else{
+      c.save();c.globalAlpha=t>now()?.28:1;
+      oval(c,x,cy,Math.min(3.4,r*.54),Math.min(3.4,r*.54),t<=now()?pal.gold:fg);c.restore();
+    }
+  }
+  score.setAttribute('aria-label',desc.length?'踏板亮起时间，'+desc.join('，'):'尚无踏板亮起');
+}
+let ac;
+function play(notes,volume=.05) {
+  if(!soundOn() || !window.AudioContext)return;
+  if(!ac)ac=new AudioContext();
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  notes.forEach((hz,i)=>{
+    const start=ac.currentTime+i*.085;
+    for(const factor of [1,2.007,3.01]){
+      const o=ac.createOscillator(),a=ac.createGain();
+      o.frequency.value=hz*factor;
+      a.gain.setValueAtTime(.0001,start);
+      a.gain.exponentialRampToValueAtTime(volume/(factor*factor),start+.012);
+      a.gain.exponentialRampToValueAtTime(.0001,start+.64/factor);
+      o.connect(a).connect(ac.destination);o.start(start);o.stop(start+.76);
+    }
+  });
+}
+const distanceText=i=>'第'+(Math.floor(i/b.w)+1)+'行第'+(i%b.w+1)+'列';
+const rules=el('rules'),padButtons=Array.from(root.querySelectorAll('[data-dir]'));
+const stageButtons=boards.map((board,index)=>{
+  const btn=document.createElement('button');
+  btn.textContent=String(index+1);
+  btn.title='第 '+(index+1)+' 关 · '+board.name;
+  btn.setAttribute('aria-label',btn.title);
+  btn.onclick=()=>switchStage(index);
+  el('stages').append(btn);
+  return btn;
+});
+const sessions=[];
+const soundOn=()=>sound.getAttribute('aria-pressed')==='true';
+function setSound(on) {
+  sound.setAttribute('aria-pressed',String(on));
+  sound.title=on?'关闭音效':'开启音效';
+}
+function contextCue() {
+  const count=echoes.length, n=now(), mask=lit(b,echoes,n,hero());
+  const on=b.plate[hero()];
+  if(won()) {
+    const diff=spent()-par[lvl];
+    const ending=lvl===boards.length-1?'重逢！':'过关！';
+    const total=boards.every((_,i)=>records[i])?' 六关最佳 '+records.reduce((a,b)=>a+b,0)+' 拍。':'';
+    return ending+spent()+' 拍'+(diff?'，最短 '+par[lvl]+' 拍。':'，已达最短。')+total;
+  }
+  if(!n && !count) return [
+    '点击月牙踏板，再按「留影倒带」，让过去的你替你开门。',
+    '让残影守住月牙。你比它先到门口时，可以等一拍。',
+    '先让一道残影守月牙，再让另一道穿过月门，去踩星星。',
+    '只有一道残影。让它踩过月牙，继续走向星星。',
+    '两扇月门共用一个踏板。想想走到星星后，该往哪走？',
+    '两道残影，三种机关。先想想，谁能帮你打开左边的月门？'
+  ][lvl];
+  if(!n && solve(b,echoes,route).action<0)return '这段残影赶不上开门。按「撤销」回到上一轮修改。';
+  if(n===b.limit)return count<b.cap?'本轮已满。可留影倒带，或撤销一步。':'本轮已满。点「提示」看看要撤销几步。';
+  if(lvl===0 && !count && on && solve(b,echoes,route).action===5)return '月门开了！点「留影倒带」，让过去的你替你踩住月牙。';
+  if(lvl===0 && count && !n)return '现在点击右上角的金色出口。残影会替你打开月门。';
+  if(!count && lvl===0 && !on)return '先走到月牙踏板。站在上面时，月门就会打开。';
+  if(count===1 && lvl===2 && !n)return '第一道残影会打开月门。穿过去，停在星星上留影。';
+  if(!n && count)return count===b.cap?'点击金色出口，或用方向键逐步前进。残影会同步移动。':'节拍谱上的图案表示那一拍能打开的门。';
+  if(count<b.cap && on) {
+    const advice=solve(b,echoes,route).action;
+    if(advice<0)return '这条路线来不及开门了。点「提示」查看要撤销几步。';
+    if(advice===5)return sigils[bitIndex(on)]+'门已开。现在可以留影倒带，让残影停在这里。';
+    if((lvl===3||lvl===4) && on===1)return '月门只需开一瞬。先去踩星星，别急着倒带。';
+    if(lvl===4 && on===2)return '现在折返，让月门再开一次。';
+    return '后面还要用到这个残影，先别倒带。';
+  }
+  if(mask)return sigils.filter((_,k)=>mask&(1<<k)).join('、')+'门已开。亮起的门，下一拍就能进入。';
+  const near=b.edges[hero()].find(j=>b.gate[j]);
+  if(near>=0)return closedMessage(near,n);
+  return count===b.cap?'跟着残影走，穿过金色出口。':'点地砖移动，或用方向键一步一步走。';
+}
+function options() {
+  select.replaceChildren(...boards.map((v,i)=>new Option(
+    '0'+(i+1)+'  '+v.name+(records[i]?' ✓':''),String(i))));
+  select.value=String(lvl);
+  stageButtons.forEach((btn,i)=>{
+    if(i===lvl)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+    btn.classList.toggle('done',!!records[i]);
+    btn.innerHTML=records[i] && i!==lvl?'<svg class="ico"><use href="#check"/></svg>':String(i+1);
+    btn.setAttribute('aria-label',btn.title+(records[i]?'，已通关':''));
+  });
+  el('number').textContent='第 0'+(lvl+1)+' 关';
+  el('title').textContent=b.name;
+}
+function render(msg='',state='') {
+  el('beat').textContent=now()+' / '+b.limit;
+  el('shade').textContent=echoes.length+' / '+b.cap;
+  el('cue').textContent=msg || contextCue();
+  el('cue').dataset.state=won()?'win':state;
+  const primary=el('keep');
+  primary.querySelector('span').textContent=won()?(lvl===boards.length-1?'从头再玩':'下一关'):'留影倒带';
+  primary.querySelector('use').setAttribute('href',won()?'#arrow':'#replay');
+  primary.title=won()?'继续 (R)':echoes.length===b.cap?'残影已满，撤销可修改路线':!now()?'先走一拍，再录制残影':'保存这轮路线并回到起点 (R)';
+  primary.disabled=!won() && (!now() || echoes.length===b.cap);
+  primary.classList.toggle('ready',won()||(!primary.disabled && !!b.plate[hero()]));
+  for(const btn of padButtons){
+    const d=Number(btn.dataset.dir),j=b.edges[hero()][d];
+    btn.disabled=won()||now()===b.limit;
+    btn.classList.toggle('blocked',!legal(b,echoes,hero(),now(),j));
+  }
+  el('undo').disabled=!now() && !echoes.length;
+  el('reset').disabled=el('undo').disabled;
+  el('hint').disabled=won();
+  const mask=lit(b,echoes,now(),hero());
+  field.setAttribute('aria-label',b.name+'，小兔在'+distanceText(hero())+'，出口在'+distanceText(b.end)+'。'+
+    b.ids.filter(i=>b.plate[i]||b.gate[i]).map(i=>distanceText(i)+sigils[bitIndex(b.plate[i]||b.gate[i])]+
+    (b.plate[i]?'踏板':(b.gate[i]&mask?'门开':'门关'))).join('，')+'。可用方向键移动。');
+  rhythm();
+}
+function switchStage(index) {
+  if(index===lvl)return;
+  sessions[lvl]=[...echoes,route];
+  loadLevel(index,sessions[index]);save();
+}
+function save() {
+  const api=window.openai;
+  if(typeof api?.setWidgetState!=='function')return;
+  const state={
+    modelContent:{关卡:b.name,总拍数:spent(),通关:won(),最佳成绩:records.slice()},
+    privateContent:{version:1,lvl,paths:echoes.concat([route]).map(p=>p.slice()),records:records.slice(),sound:soundOn()}
+  };
+  api.setWidgetState(state).catch(()=>{});
+}
+function halt() {
+  clearTimeout(timer);walking=[];destination=-1;highlight=-1;hovered=-1;
+  field.style.cursor='default';
+}
+function loadLevel(index,paths) {
+  halt();cancelAnimationFrame(frame);anim=null;
+  lvl=index;b=boards[lvl];
+  route=paths?last(paths).slice():[b.start];
+  echoes=paths?paths.slice(0,-1).map(p=>p.slice()):[];
+  par[lvl]??=solve(b,[],[b.start]).cost;
+  options();layout();render();
+}
+function restore(s) {
+  const v=s?.privateContent;
+  if(v?.version!==1 || !Number.isInteger(v.lvl) || !boards[v.lvl])return false;
+  const board=boards[v.lvl],p=v.paths;
+  if(!Array.isArray(p) || !p.length || p.length>board.cap+1)return false;
+  for(let j=0;j<p.length;j++) {
+    const a=p[j];
+    if(!Array.isArray(a)||a[0]!==board.start||a.length>board.limit+1||(a.length<2 && j<p.length-1))return false;
+    for(let t=1;t<a.length;t++) {
+      if(!board.edges[a[t-1]].includes(a[t]) || !legal(board,p.slice(0,j),a[t-1],t-1,a[t]))return false;
+      if(a[t]===board.end && (t<a.length-1 || j<p.length-1))return false;
+    }
+  }
+  if(lvl===v.lvl && JSON.stringify(p)===JSON.stringify(echoes.concat([route])) &&
+    soundOn()===!!v.sound && JSON.stringify(records)===JSON.stringify(v.records) && select.options.length)return true;
+  records=boards.map((_,i)=>Number.isInteger(v.records?.[i])?v.records[i]:null);
+  setSound(!!v.sound);
+  loadLevel(v.lvl,p);return true;
+}
+// 存档
+
+function step(d) {
+  if(won())return false;
+  const prev=cast(), i=hero(), j=b.edges[i][d], t=now();
+  highlight=-1;hovered=-1;
+  if(!legal(b,echoes,i,t,j)){
+    render(t>=b.limit?'本轮已满，请撤销或倒带。':j<0?'这里没有地砖，换个方向。':closedMessage(j,t),'error');
+    paint();return false;
+  }
+  route.push(j);
+  const hit=lit(b,echoes,t+1,j)&~lit(b,echoes,t,i);
+  if(won()){
+    records[lvl]=Math.min(spent(),records[lvl]||Infinity);options();
+    play([329.63,493.88,659.26,739.99,987.77,1318.51],.055);
+  }else if(hit)play([440,659.26,987.77]);
+  else play([d===4?220:[293.66,329.63,392,440,493.88,587.33][(j+lvl)%6]],.034);
+  animate(prev,won()?'win':'step');
+  render(walking.length ? (d===4?'等待开门':'自动行走')+'，还剩 '+walking.length+' 拍。再点目标可停下。':'');
+  save();return true;
+}
+function rewind() {
+  halt();
+  if(won()){
+    if(lvl===boards.length-1){sessions.length=0;loadLevel(0);save()}
+    else switchStage(lvl+1);
+    return;
+  }
+  if(!now() || echoes.length===b.cap){render(el('keep').title);paint();return}
+  const prev=cast();
+  echoes.push(route);route=[b.start];prev.push(last(prev));
+  animate(prev,'rewind');play([880,659.26,493.88,329.63]);render();save();
+}
+function undo() {
+  halt();
+  const prev=cast();
+  if(now())route.pop();
+  else if(echoes.length){route=echoes.pop();prev.pop()}
+  else return;
+  animate(prev,'step');play([293.66],.025);render();save();
+}
+function hint() {
+  halt();
+  if(won())return;
+  const {cost,action}=solve(b,echoes,route);
+  if(action<0) {
+    const past=echoes.slice();let p=route.slice(),back=0;
+    while(p.length>1 || past.length) {
+      if(p.length===1)p=past.pop().slice();else p.pop();
+      back++;
+      if(solve(b,past,p).action!==-1)break;
+    }
+    render('这条路线已经赶不上了。撤销 '+back+' 次，就能接着解。');
+  } else {
+    if(action<4)highlight=b.edges[hero()][action];
+    render('下一步，'+names[action]+(action<4?'一格':'')+'。从这里通关最少还要 '+cost+' 拍。');
+  }
+  paint();
+}
+// 当前六关的道路都没有环。先找到目标方向，再按残影时间表补上门前的等待。
+function nextOpening(j,t) {
+  for(let u=t;u<b.limit;u++)if(lit(b,echoes,u)&b.gate[j])return u;
+  return -1;
+}
+function closedMessage(j,t) {
+  const door=sigils[bitIndex(b.gate[j])]+'门',u=nextOpening(j,t);
+  return u>=0 ? door+'将在第 '+u+' 拍开启。还要等 '+(u-t)+' 拍。':
+    door+'还没开。需要残影在你进门的前一拍踩住对应踏板。';
+}
+function pathTo(target) {
+  const q=[[hero(),[]]],seen=new Set([hero()]);
+  for(const [i,steps] of q){
+    if(i===target){
+      const moves=[];
+      let cell=hero();
+      for(const d of steps) {
+        const j=b.edges[cell][d],t=now()+moves.length;
+        if(t>=b.limit)return {error:'这一轮的拍数不够了。试试撤销，或查看提示。'};
+        if(!legal(b,echoes,cell,t,j)){
+          const u=nextOpening(j,t);
+          if(u<0)return {error:closedMessage(j,t),blocked:j};
+          for(let k=t;k<u;k++)moves.push(4);
+        }
+        moves.push(d);cell=j;
+      }
+      return {moves};
+    }
+    if(i===b.end)continue;
+    for(let d=0;d<4;d++) {
+      const j=b.edges[i][d];
+      if(j<0||seen.has(j))continue;
+      q.push([j,steps.concat(d)]);seen.add(j);
+    }
+  }
+  return {error:'这块地砖没有相连的路。'};
+}
+function stroll() {
+  const d=walking.shift();
+  if(!walking.length)destination=-1;
+  if(!step(d)||won()){halt();return}
+  if(walking.length)timer=setTimeout(stroll,reduce.matches?90:205);
+}
+function locate(ev) {
+  const rect=field.getBoundingClientRect();
+  const x=(ev.clientX-rect.left)*W/rect.width,y=(ev.clientY-rect.top)*H/rect.height;
+  const col=Math.round((x-x0)/size),row=Math.round((y-y0)/rowHeight);
+  const [gx,gy]=at(b.end);
+  if(Math.abs(x-gx)<size*.4 && y<gy && y>gy-size*.8)return b.end;
+  if(col<0 || row<0 || col>=b.w || row>=b.h)return -1;
+  const i=row*b.w+col;
+  return b.cells[i]==='#'?-1:i;
+}
+field.addEventListener('click',ev=>{
+  if(won())return;
+  const j=locate(ev);
+  if(j<0)return;
+  const pause=walking.length && (j===destination || j===hero());
+  halt();
+  if(pause||j===hero()) {
+    paint();render(pause?'已停下。点击地砖可继续移动。':'要停留一拍，请点「等一拍」。');
+    return;
+  }
+  const plan=pathTo(j);
+  if(plan.error){
+    highlight=plan.blocked??-1;
+    paint();render(plan.error,'error');return;
+  }
+  destination=j;walking=plan.moves;stroll();
+});
+field.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch'||won())return;
+  const j=locate(ev);
+  field.style.cursor=j>=0?'pointer':'default';
+  if(!walking.length && j!==hovered){hovered=j;if(!anim)paint()}
+});
+field.addEventListener('pointerleave',()=>{hovered=-1;if(!anim)paint()});
+el('keep').onclick=rewind;
+for(const btn of padButtons)btn.onclick=()=>{halt();step(Number(btn.dataset.dir))};
+el('undo').onclick=undo;
+el('reset').onclick=()=>{loadLevel(lvl);save()};
+el('hint').onclick=hint;
+el('help').onclick=()=>{
+  if(walking.length){halt();paint();render()}
+  rules.showModal();
+};
+rules.addEventListener('click',ev=>{
+  if(ev.target!==rules)return;
+  const r=rules.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)rules.close();
+});
+sound.onclick=()=>{setSound(!soundOn());play([392,493.88,659.26]);save()};
+select.onchange=()=>{switchStage(Number(select.value));select.blur()};
+root.addEventListener('click',ev=>{
+  if(ev.detail>0)ev.target.closest('button')?.blur();
+});
+document.addEventListener('keydown',ev=>{
+  if(rules.open||ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.matches('select,input,textarea,[contenteditable]'))return;
+  const key=ev.key.toLowerCase(), d={arrowright:0,d:0,arrowup:1,w:1,arrowleft:2,a:2,arrowdown:3,s:3,' ':4}[key];
+  if(key===' ' && ev.target.matches('button'))return;
+  if(key==='escape' && walking.length){halt();paint();render();return}
+  if(d===undefined && !['r','z','h'].includes(key))return;
+  ev.preventDefault();
+  if(ev.repeat && (d===undefined||d===4))return;
+  halt();
+  if(d!==undefined){
+    const btn=root.querySelector('[data-dir="'+d+'"]');
+    btn.classList.add('pressed');setTimeout(()=>btn.classList.remove('pressed'),120);
+    step(d);
+  }else if(key==='r')rewind();
+  else if(key==='z')undo();
+  else hint();
+});
+if(!restore(window.openai?.widgetState))loadLevel(0);
+window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals?.widgetState)restore(ev.detail.globals.widgetState)});
+const observer=new ResizeObserver(layout);
+observer.observe(field);observer.observe(score);
+})();
+</script>
+</body>
+</html>
