@@ -36,7 +36,7 @@ h1{font-size:1em;font-weight:1000;line-height:1.13;letter-spacing:-.075em;-webki
 h1 span{color:var(--lime);margin-left:.04em}
 .latin{font:900 .273em/1.14 'Arial Black',Arial,sans-serif;letter-spacing:.37em;margin:.22em -.32em 0 .09em;display:flex;align-items:center}
 .latin:after{content:"";height:.69em;flex:1;margin-right:.15em;background:repeating-linear-gradient(90deg,var(--lime) 0 .23em,transparent .23em .35em);transform:skew(-16deg)}
-.specs{position:relative;pointer-events:auto;touch-action:none;gap:6px;margin:30px 0 32px;width:clamp(334px,29vw,398px);background:linear-gradient(105deg,#09172ce8,#0b1426b8);border:1px solid #accaff3b;border-radius:10px;backdrop-filter:blur(12px)}
+.specs{position:relative;pointer-events:auto;touch-action:none;gap:6px;margin:30px 0 8px;width:clamp(334px,29vw,398px);background:linear-gradient(105deg,#09172ce8,#0b1426b8);border:1px solid #accaff3b;border-radius:10px;backdrop-filter:blur(12px)}
 .specs button{width:48px;height:86px;color:#eff6ff;flex-shrink:0;touch-action:none}
 .specs button:active{color:var(--lime)}
 .course-info{flex:1;white-space:nowrap;line-height:1.35}
@@ -46,6 +46,12 @@ h1 span{color:var(--lime);margin-left:.04em}
 #outline{width:25%;height:58px;overflow:visible;filter:drop-shadow(0 0 6px #70ccff33)}
 #steps{position:absolute;left:15%;right:15%;bottom:-1px;height:2px;display:flex;gap:5px}
 #steps i{flex:1;background:#6685ab66}#steps .current{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+#weather{pointer-events:auto;width:clamp(334px,29vw,398px);margin:0 0 20px;padding:0 15px;white-space:nowrap;gap:8px;min-height:48px;border:1px solid #accaff3b;border-radius:8px;background:#09152ce3;backdrop-filter:blur(12px);font-size:14px}
+#weather svg{width:20px;color:var(--cyan);flex-shrink:0}
+#weather .cycle{width:17px;color:#d2e5fa}
+#forecast{margin-left:auto;font-size:12px;color:#c1d5e9;letter-spacing:.025em}
+#weather:active,#weather:focus-visible{border-color:var(--cyan)}
+@media(hover:hover){#weather:hover{background:#142d49;border-color:#83efff88}}
 .hint{display:none;font-size:13px;color:#ebf5ff;text-shadow:0 1px 4px #02050c;font-weight:600}
 .primary,.secondary{padding:0 25px;min-height:56px;font-weight:800;letter-spacing:.07em;font-size:18px;border-radius:4px}
 .primary{background:var(--lime);color:#0c1516;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
@@ -56,7 +62,9 @@ h1 span{color:var(--lime);margin-left:.04em}
 #start svg{width:28px;height:28px;stroke-width:2.35}
 #trial{flex:1;gap:8px;font-size:16px;letter-spacing:.04em;background:#09172ce0;border-color:#83efff88}
 #trial svg{color:var(--cyan);flex-shrink:0}
-#trialBest{display:block;font:italic 800 12px/1.25 Arial,sans-serif;color:var(--cyan);letter-spacing:.05em}
+#trial small{display:block;font:700 12px/1.4 Arial,sans-serif;color:var(--cyan)}
+#trialBest{font-style:italic}
+#trialBest:not(:empty){margin-left:5px}
 #stats .delta{margin-left:auto;margin-right:10px;font:700 13px Arial,sans-serif}
 .foot{position:absolute;left:var(--side);bottom:max(34px,env(safe-area-inset-bottom));gap:24px;font-size:14px;color:#d4ddeb}
 .foot span{display:flex;gap:6px;align-items:center}
@@ -110,7 +118,8 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
  .intro{inset:0;transform:none;height:100%;width:100%;max-width:none;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;padding-top:max(72px,11svh,calc(var(--top) + 52px))}
  .title-logo{font-size:min(15.9vw,9.5svh);margin-top:9px}
  .badge{font-size:12px}.badge:before{display:none}
- .specs{margin:2.2svh 0 0;width:min(89vw,365px);gap:2px}
+ .specs{margin:2.2svh 0 7px;width:min(89vw,365px);gap:2px}
+ #weather{width:min(89vw,365px);min-height:44px;margin-bottom:0}
  .specs button{height:clamp(68px,9.5svh,82px)}
  #courseName{font-size:18px}#distance{font-size:12px}#outline{height:49px}
  .launch{position:absolute;bottom:calc(5svh + var(--bottom));width:min(89vw,365px)}
@@ -122,7 +131,8 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 @media(max-height:585px) and (min-aspect-ratio:1/1){
  .top,#app.active .top{top:max(6px,var(--top))}
  .foot,.badge{display:none}.title-logo{font-size:13vh;margin-top:0}
- .specs{width:min(51vw,320px);margin:3vh 0;gap:0}
+ .specs{width:min(51vw,320px);margin:2vh 0 5px;gap:0}
+ #weather{width:min(51vw,320px);margin:0 0 2.5vh;min-height:44px}
  .specs button{height:65px}#courseName{font-size:17px}#outline{height:46px}#distance{font-size:12px}
  .intro{top:55%}.launch{width:min(51vw,320px)}.launch button{min-height:46px;font-size:16px}
  #pb{bottom:max(12px,var(--bottom));right:max(var(--side),var(--right))}
@@ -144,6 +154,16 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 @media(max-width:370px),(max-height:585px) and (min-aspect-ratio:1/1){
  .launch{gap:7px}.launch button,#trial{font-size:15px;gap:5px;padding:0 7px}
  #start svg{width:22px}#trial svg{width:19px}
+ #weather{padding:0 9px;gap:5px;font-size:13px}
+ #forecast,#trial small{font-size:11px;letter-spacing:0}
+ #trialBest:not(:empty){margin-left:3px}
+}
+@media(max-height:358px) and (min-aspect-ratio:1/1){
+ .intro{top:56%}.title-logo{font-size:11vh}.hint{display:none}
+ .specs button{height:58px}
+}
+@media(max-width:550px) and (min-aspect-ratio:1/1){
+ .specs,#weather,.launch{width:min(86vw,292px)}
 }
 </style>
 </head>
@@ -171,11 +191,16 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
         <button id="next" aria-label="下一关"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
         <div id="steps" aria-hidden="true"></div>
       </div>
+      <button id="weather" title="切换天气" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="weatherIcon"/></svg>
+        <span id="weatherMode"></span><span id="forecast"></span>
+        <svg class="cycle" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6m6 6a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></svg>
+      </button>
       <div class="launch">
         <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 32"><path d="m6 8 8 8-8 8m10-16 8 8-8 8"/></svg></button>
         <button class="secondary" id="trial" title="单人跑一圈，挑战自己的最佳影子">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6.5 2.5L21 6M12 14l3-4"/></svg>
-          <span>单圈计时<small id="trialBest"></small></span>
+          <span>单圈计时<small><span id="trialWeather"></span><span id="trialBest"></span></small></span>
         </button>
       </div>
       <p class="hint">自动加速 · 弯中按住方向即可漂移</p>
@@ -226,8 +251,8 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
       <p>跟车或驶过青色加速带补充氮气。直道上按住氮气键、空格或 Shift 加速超车。</p>
     </section>
     <section>
-      <h3>单圈计时</h3>
-      <p>独自跑一圈，刷新最佳路线。青色影子可以穿过。按 C 切换视角，P 或 Esc 暂停。</p>
+      <h3>天气与单圈计时</h3>
+      <p>点天气切换路况，雨雪天更易漂移。计时按天气保存影子，可直接穿过。选动态时计时固定晴朗。C 换视角，P 暂停。</p>
     </section>
     <button class="primary" id="understood">准备好了</button>
   </dialog>
@@ -317,9 +342,12 @@ const synth=(()=>{
     core.type='triangle';core.connect(body);
     rotor.type='sawtooth';rotor.connect(gain(body,.38));
     rush.buffer=noise;rush.loop=true;rush.connect(wind);
+    const rain=gain(bus,0),gust=gain(bus,0);
+    rush.connect(filter(rain,'highpass',2800));
+    rush.connect(filter(gust,'bandpass',270,.6));
     core.start();rotor.start();rush.start();
     bus.gain.setTargetAtTime(1,ctx.currentTime,.035);
-    rig={bus,pan,level,air,body,wind,core,rotor,rush};
+    rig={bus,pan,level,air,body,wind,core,rotor,rush,rain,gust};
     next=ctx.currentTime+.02;
   }
   function stop(){
@@ -359,6 +387,8 @@ const synth=(()=>{
     set(rig.level.gain,.06+.044*s+.022*power);
     set(rig.wind.frequency,370+1480*s+800*power+1300*slide);
     set(rig.air.gain,s*s*.092+.06*power+.17*slide);
+    set(rig.rain.gain,weather.rain*(.07+.026*s)+weather.wet*slide*.055);
+    set(rig.gust.gain,weather.wind*(.38+.13*sin(elapsed*1.6)+.09*s));
     set(rig.pan.pan,.18*steer);
     if(next<t)next=t+.006;
     while(next<t+.105){beat(next);next+=60/124/4}
@@ -376,6 +406,10 @@ const synth=(()=>{
         note(master,at,'sine',f,f,duration,.18);
         note(master,at,'triangle',2*f,2*f,duration*.5,.045);
       });
+    }else if(name==='thunder'&&rig){
+      note(rig.bus,t,'noise',155,.55,2.4,1.15,.08);
+      note(rig.bus,t+.09,'sine',82,29,1.5,.12,.11);
+      note(rig.bus,t+.36,'noise',93,.48,2.65,.86,.21);
     }else if(name==='boost'){
       note(master,t,'triangle',108,1000,.67,.24,.08);
       note(master,t,'noise',3300,.5,.72,.19,.045);
@@ -532,7 +566,7 @@ function makeRacer(tri,paint,trim,plasma) {
 
 // 控制点以米为单位，依次为横向、高度、纵向。起跑区前后保留直道。
 const courses=[
- {id:'port',name:'夜港高架',laps:3,level:'入门',pace:-2,
+ {id:'port',name:'夜港高架',laps:3,level:'入门',pace:-2,forecast:['clear','rain','storm'],extra:['fog'],
   horizon:[.24,.23,.49],zenith:[.028,.054,.163],lights:['#20edff','#ff2874'],
   knots:[
    [0,19,0],[0,19,125],[29,21,213],[128,31,264],[215,34,220],
@@ -541,14 +575,14 @@ const courses=[
    [120,24,-216],[21,15,-144]
   ],
   pads:[[74,4.5],[283,-4],[472,4],[661,-4],[826,3.6],[1031,0],[1236,-4],[1464,4.2],[1650,0],[1862,4.4]]},
- {id:'bay',name:'落日海湾',laps:2,level:'入门',pace:-1,
+ {id:'bay',name:'落日海湾',laps:2,level:'入门',pace:-1,forecast:['rain','fog','clear'],
   horizon:[1,.48,.30],zenith:[.15,.11,.38],lights:['#ffad68','#ff5483'],
   knots:[
    [0,16,0],[0,16,170],[-55,20,284],[-185,25,337],[-357,20,320],[-540,13,241],
    [-610,11,135],[-553,12,31],[-389,16,15],[-282,29,-36],[-248,33,-171],
    [-164,21,-266],[-48,15,-228],[0,16,-133]
   ],lanes:[-4,2,4,-3,0,-4,4,0,-3]},
- {id:'ice',name:'极光冰原',laps:2,level:'进阶',pace:1,
+ {id:'ice',name:'极光冰原',laps:2,level:'进阶',pace:1,forecast:['clear','snow','blizzard'],
   horizon:[.18,.65,.75],zenith:[.015,.05,.21],lights:['#57ffdc','#8b84ff'],
   knots:[
    [0,23,0],[0,23,125],[59,32,202],[207,47,236],[285,52,320],[370,41,390],
@@ -556,14 +590,14 @@ const courses=[
    [541,42,-212],[440,28,-270],[339,19,-223],[273,24,-109],[157,35,-128],
    [65,29,-202],[-7,23,-151]
   ],lanes:[4,0,-4,4,0,4,-4,0,4,-4,0]},
- {id:'mesa',name:'赤岩峡谷',laps:3,level:'进阶',pace:2,
+ {id:'mesa',name:'赤岩峡谷',laps:3,level:'进阶',pace:2,forecast:['clear','sand','clear'],
   horizon:[1,.65,.39],zenith:[.14,.30,.53],lights:['#ffd271','#ff6449'],
   knots:[
    [0,14,0],[0,14,126],[-82,24,175],[-222,41,144],[-304,49,216],[-397,43,318],
    [-512,24,303],[-554,17,202],[-475,20,87],[-348,34,38],[-329,31,-59],
    [-439,15,-158],[-415,14,-248],[-300,19,-270],[-134,42,-242],[-22,19,-138]
   ],lanes:[-3,-4,4,0,-4,2,-4,0,4,-3]},
- {id:'orbit',name:'星环天际',laps:3,level:'挑战',pace:4,
+ {id:'orbit',name:'星环天际',laps:3,level:'挑战',pace:4,forecast:['clear','stars','ion'],
   horizon:[.46,.23,.65],zenith:[.025,.016,.112],lights:['#ce91ff','#42ebff'],
   knots:[
    [0,36,0],[0,36,110],[73,49,214],[220,63,272],[340,51,233],[344,37,142],
@@ -571,7 +605,7 @@ const courses=[
    [610,44,-181],[472,21,-252],[273,16,-244],[175,31,-327],[72,49,-377],
    [-19,40,-299],[-4,36,-153]
   ],lanes:[0,4,-4,2,0,-4,3,4,-3,0,4,-4]},
- {id:'rift',name:'熔芯裂谷',laps:3,level:'挑战',pace:6,
+ {id:'rift',name:'熔芯裂谷',laps:3,level:'挑战',pace:6,forecast:['clear','ash','fire'],
   horizon:[.81,.19,.13],zenith:[.075,.027,.11],lights:['#ff8661','#ff386b'],
   knots:[
    [0,27,0],[0,27,114],[83,40,197],[182,45,181],[221,28,77],[308,16,63],
@@ -583,6 +617,58 @@ const courses=[
 const WIDTH=10;
 let course,courseIndex,track,L,LAPS,pads,path2D,road,rails,buildings,bends;
 let blue,pink;
+// 天气只在固定物理步进中演变。所有车手共享路况，暂停、换视角、画质变化均不改变赛程。
+const climates={
+ clear:   {name:'晴朗'},
+ rain:    {name:'小雨',rain:.48,fog:.24,cloud:.52,wind:.22,grip:.92,entry:148,bonus:.10},
+ storm:   {name:'雷暴',rain:1,fog:.56,cloud:1,wind:.78,storm:1,grip:.85,entry:140,bonus:.20},
+ fog:     {name:'浓雾',fog:1,cloud:.63,wind:.08},
+ snow:    {name:'飘雪',snow:.55,fog:.32,cloud:.3,wind:.32,grip:.80,entry:130,bonus:.25},
+ blizzard:{name:'暴雪',snow:1,fog:.76,cloud:.75,wind:1,grip:.76,entry:125,bonus:.28},
+ sand:    {name:'沙尘',dust:1,fog:.72,cloud:.85,wind:1,grip:.95,entry:150,bonus:.05},
+ stars:   {name:'星尘',stars:.58,fog:.12,wind:.15},
+ ion:     {name:'离子风暴',stars:1,fog:.45,cloud:.42,wind:.75,storm:1,grip:.92,entry:148,bonus:.10},
+ ash:     {name:'火山灰',ash:.6,fog:.42,cloud:.65,wind:.42,grip:.96,entry:152,bonus:.05},
+ fire:    {name:'炽热风暴',ash:1,heat:1,fog:.65,cloud:.8,wind:.95,grip:.91,entry:146,bonus:.12}
+};
+const conditions=['rain','snow','dust','stars','ash','heat','storm','fog','cloud','wind','bonus'];
+const selections=new Map();
+const raceClimate=()=>selections.get(course.id)||'auto';
+const trialClimate=()=>raceClimate()==='auto'?'clear':raceClimate();
+const weatherName=id=>id==='auto'?'动态天气':climates[id].name;
+const forecastText=()=>course.forecast.map(weatherName).join(' → ');
+let weather;
+function resetWeather(){
+ const mode=trial?trialClimate():raceClimate();
+ weather={mode,wet:0,flash:0,nextBolt:4.6,thunder:Infinity,bolt:0,time:0,travel:0};
+ updateWeather(0);
+}
+function updateWeather(dt){
+ const w=weather,path=course.forecast,progress=hero.d/(L*LAPS);
+ // 先预留一段稳定路况，再跨圈渐变。计时赛只读取选定的固定天气。
+ const stage=progress<.5?0:1;
+ const a=w.mode==='auto'?path[stage]:w.mode,b=w.mode==='auto'?path[stage+1]:a;
+ const t=clamp((progress-(stage ? .54 : .2))/.19),k=t*t*(3-2*t);
+ const from=climates[a],to=climates[b];
+ w.id=k<.5?a:b;
+ for(const key of conditions)w[key]=mix(from[key]||0,to[key]||0,k);
+ // 降雨时立即积水，雨停后水膜缓慢消退，抓地力随之恢复。
+ w.wet=dt?max(w.rain,mix(w.wet,w.rain,dt*.26)-.005*dt):w.rain;
+ w.grip=mix(from.grip??1,to.grip??1,k)-(w.wet-w.rain)*.15;
+ w.entry=mix(from.entry??158.4,to.entry??158.4,k)/3.6;
+ moveWeather(dt);
+ w.gust=w.dust*(sin(elapsed*1.7)+.4*sin(elapsed*3.1))*.72;
+ if(w.storm>.55&&elapsed>=w.nextBolt){
+   w.bolt=elapsed;w.nextBolt=elapsed+8.5+sin(elapsed)*1.4;w.thunder=elapsed+.52;
+ }
+ const age=elapsed-w.bolt;
+ w.flash=w.bolt?clamp(age/.09)*clamp(1-age/.68)**2*w.storm:0;
+ if(elapsed>=w.thunder){events.push('thunder');w.thunder=Infinity}
+}
+// 对风速积分，天气变化时粒子不会因已运行时间过长而突然跳位。
+function moveWeather(dt){
+ weather.time+=dt;weather.travel+=dt*weather.wind;
+}
 // 每米等弧长采样 Catmull-Rom 闭环，再根据曲率计算超高和侧向基向量。
 function curve(knots,t){
  const i=floor(t),u=t-i,p=n=>knots[mod(i+n,knots.length)];
@@ -719,6 +805,7 @@ function resetRace(timed=false){
  cars=(trial?colors.slice(0,1):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
    v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0}));
  hero=cars[0];elapsed=0;rank=cars.length;lapTimes=[];slip=hit=burst=0;
+ resetWeather();
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0};
  charge=.64;msg='';msgEnd=0;events.length=0;timeLeft=3;
 }
@@ -742,8 +829,8 @@ function pilot(c,dt){
  const goal=75+course.pace+2.17*i+2.6*sin(c.d*.018+i*1.62)-min(21,bend*1040);
  c.boost=bend<.0047 && sin((elapsed+i*3)*.57)>.68 && elapsed>6;
  c.steer=clamp((c.aim-c.x)*.26,-1,1);
- c.dx=mix(c.dx,c.steer*12,dt*4.6);
- const desired=goal+(c.boost?11:0)+(c.power>0?19:0);
+ c.dx=mix(c.dx,c.steer*12+weather.gust,dt*4.6*weather.grip);
+ const desired=goal+(c.boost?11:0)+(c.power>0?19:0)-min(30,bend*1900)*(1-weather.grip);
  c.v+=clamp((desired-c.v)*2,-30,17.4+i*.86)*dt;
 }
 function endDrift(clean){
@@ -765,22 +852,22 @@ function human(c,dt){
  // 入弯需要连续同向输入。较低的退出阈值可防止曲率波动造成反复切换。
  drift.lock=max(0,drift.lock-dt);
  if(drift.dir){
-   if(brake||c.cool>0||c.v<38||steer===-drift.dir)endDrift(false);
+   if(brake||c.cool>0||c.v<weather.entry-6||steer===-drift.dir)endDrift(false);
    else if(!steer||k*drift.dir<.0025)endDrift(true);
- }else if(!brake&&!c.cool&&!drift.lock&&c.v>=44&&k*steer>.0045&&c.steer*steer>.74){
+ }else if(!brake&&!c.cool&&!drift.lock&&c.v>=weather.entry&&k*steer>.0045&&c.steer*steer>.74){
    drift.dir=steer;drift.time=drift.distance=0;
  }
  if(drift.dir){
    drift.time+=dt;drift.distance+=c.v*dt;drift.total+=c.v*dt;
  }
- drift.angle=mix(drift.angle,drift.dir,dt*(drift.dir?8:6));
+ drift.angle=mix(drift.angle,drift.dir,dt*(drift.dir?8:6*weather.grip));
  const slide=abs(drift.angle);
  const wake=!trial&&cars.some(o=>!o.finish&&o.d-c.d>4&&o.d-c.d<28&&abs(o.x-c.x)<2.7);
  slip=mix(slip,wake?1:0,dt*5);
  const nitro=running('nitro')&&!brake&&charge>(c.boost?.002:.14);
  if(nitro&&!c.boost)events.push('boost');
  c.boost=nitro;
- charge=clamp(charge+dt*((nitro?-.244:.023+slip*.15)+(drift.dir?.105:0)));
+ charge=clamp(charge+dt*((nitro?-.244:.023+slip*.15)+(drift.dir?.105*(1+weather.bonus):0)));
  const boost=nitro||c.power>0;
  burst=mix(burst,boost?1:0,dt*6);
  const desired=brake?22:(boost?(nitro&&c.power>0?112:103):78+slip*5)-slide*4;
@@ -789,7 +876,7 @@ function human(c,dt){
  const sideForce=clamp(k*c.v*c.v*.083,-15.6,15.6);
  const grip=c.steer*(10.2+min(7,c.v*.078))-sideForce;
  const carve=c.steer*(10.5-8*clamp(c.steer*c.x/6))-.62*sideForce;
- let lateral=mix(grip,carve,slide);
+ let lateral=mix(grip,carve,slide)+weather.gust;
  // 按预告提前转向时，越接近弯内护栏，转向增量越小。出弯留少许松手时间。
  if(steer&&(drift.dir===steer||nextBend()?.dir===steer)){
    drift.inside=steer;drift.guide=.48;
@@ -797,11 +884,12 @@ function human(c,dt){
  if(drift.guide>0&&lateral*drift.inside>0){
    lateral*=1-clamp((c.x*drift.inside-2.75)/3.55);
  }
- c.dx=mix(c.dx,lateral,dt*(brake?9:mix(6.8,3.8,slide)));
+ c.dx=mix(c.dx,lateral,dt*(brake?9:mix(6.8,3.8,slide)*weather.grip));
 }
 function simulate(dt){
  const last=hero.d,lastX=hero.x;
  elapsed+=dt;hit=max(0,hit-dt*2.6);
+ updateWeather(dt);
  for(const c of cars){
    c.power=max(0,c.power-dt);c.cool=max(0,c.cool-dt);
    if(c.id)pilot(c,dt);else human(c,dt);
@@ -880,6 +968,10 @@ void main(){
 const atmosphere=`
 uniform vec3 horizon,zenith;
 uniform int zone;
+uniform vec3 front; // 云量、雾量、闪电亮度
+uniform vec3 mistTint;
+uniform sampler2D weatherMap;
+float field(vec2 p){return texture(weatherMap,p).r;}
 float hash(vec2 p){
  vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
  p3+=dot(p3,p3.yzx+33.33);
@@ -889,10 +981,13 @@ vec3 haze(vec3 ray){
  float f=clamp(ray.y,0.,1.);
  vec3 base=mix(horizon,zenith,smoothstep(.0,.59,f));
  float glow=pow(max(0.,dot(ray,normalize(vec3(-.45,.12,.94)))),5.);
- return base+(zone==0?vec3(.46,.015,.156):horizon*.24)*glow*exp(-f*3.);
+ base+=(zone==0?vec3(.46,.015,.156):horizon*.24)*glow*exp(-f*3.);
+ base=mix(base,mistTint,front.y*(.96-.75*smoothstep(.0,.65,f)));
+ return base+front.z*vec3(.19,.22,.31);
 }`;
 const sky=program(screenVS,`
 in vec2 uv;uniform mat3 cam;uniform vec2 extent;uniform float time;out vec4 frag;
+uniform float strike,cloudShift;
 `+atmosphere+`
 void main(){
  vec3 ray=normalize(cam*vec3((uv*2.-1.)*extent,1.));
@@ -927,6 +1022,22 @@ void main(){
    if(zone==1&&delta.y<0.)disc*=smoothstep(.12,.23,fract(delta.y*52.));
    sky=mix(sky,light,disc);
  }
+ // 天空与镜面共用世界方向，云层和闪电在倒影中保持一致。
+ if(front.x>.001){
+   vec2 p=ray.xz*.027/max(.09,ray.y+.12)+vec2(cloudShift,0.);
+   float n=.56*field(p)+.28*field(p*2.6)+.16*field(p*5.8);
+   float cover=front.x*smoothstep(.54-front.x*.34,.74,n)*smoothstep(-.03,.16,ray.y);
+   vec3 clouds=mistTint*(1.13-n*.85)+vec3(.32,.41,.6)*front.z;
+   sky=mix(sky,clouds,cover);
+   sky=mix(sky,mistTint,front.y*front.y*.58);
+ }
+ if(front.z>.001&&ray.y>0.){
+   float h=ray.y;
+   float jag=field(vec2(h*.28,strike))-.5;
+   float arc=sin(atan(ray.x,ray.z)*3.+strike+h*.57+jag*.13+.03*field(vec2(h*1.4,strike)));
+   vec3 bolt=zone==4?vec3(.57,.39,1.):vec3(.64,.82,1.);
+   sky+=bolt*front.z*(1.-smoothstep(.2,.6,h))*(2.1*exp(-abs(arc)*108.)+.46*exp(-abs(arc)*7.));
+ }
  frag=vec4(sky,1.);
 }`);
 const city=program(`
@@ -942,6 +1053,7 @@ void main(){
 in vec3 N,P;in vec4 C;in vec2 uv;flat in int kind;
 uniform vec3 eye;uniform vec2 size;uniform sampler2D mirror,atlas;
 uniform float t,trackLen,ghostAlpha;uniform vec3 spots[6];uniform int carCount;
+uniform vec3 surface; // 路面水量、降雨强度、积雪
 out vec4 frag;
 `+atmosphere+`
 float stripe(float v,float r,float aa){return 1.-smoothstep(r-aa,r+aa,abs(v));}
@@ -961,6 +1073,13 @@ void main(){
    float x=uv.x,z=uv.y,ax=abs(x);
    vec2 noise=vec2(hash(floor(uv*vec2(41.,21.))),hash(floor(uv*vec2(9.,30.))))-.5;
    vec2 sampleAt=gl_FragCoord.xy/size+noise*vec2(.0032,.022)/(1.+dist*.022);
+   float pool=0.,frost=0.;
+   if(surface.x+surface.z>.001){
+     float patchiness=field(uv*vec2(.005,.002))*.74+field(uv*.014)*.26;
+     pool=surface.x*smoothstep(.19,.78,patchiness);
+     frost=surface.z*clamp(.06+.72*smoothstep(5.8,9.5,ax)+.35*patchiness,0.,1.);
+     sampleAt.y+=surface.y*(field(uv*.03+vec2(0.,t*.09))-.5)*.018;
+   }
    vec3 refl=texture(mirror,sampleAt).rgb;
    float aa=clamp(fwidth(x)*.65,.005,.18);
    float lane=abs(mod(x+2.5,5.)-2.5);
@@ -968,8 +1087,9 @@ void main(){
    float joint=stripe(mod(z+4.,8.)-4.,.028,min(.3,fwidth(z)));
    float white=stripe(ax-8.85,.062,aa);
    float edge=stripe(ax-9.45,.09,aa);
-   float wet=.38+.22*smoothstep(3.,35.,dist)+noise.x*.13;
-   c=vec3(.055,.071,.113)+refl*wet+noise.x*.032;
+   float wet=.38+.22*smoothstep(3.,35.,dist)+noise.x*.13+.46*pool;
+   c=vec3(.055,.071,.113)*(1.-pool*.7)+refl*wet+noise.x*.032;
+   c=mix(c,vec3(.67,.83,.95)+noise.x*.12,frost);
    c*=1.-.24*joint-.13*stripe(mod(x+1.25,2.5)-1.25,.018,aa);
    c+=vec3(.49,.60,.63)*(markings+white);
    c+=vec3(.08,.57,.88)*(edge+.17*exp(-abs(9.45-ax)));
@@ -983,6 +1103,8 @@ void main(){
        c+=vec3(.016,.5,.85)*exp(-.42*dot(q,q))*.58;
        c+=vec3(.03,.64,.99)*exp(-abs(abs(q.x)-1.05)*2.4-abs(q.y+2.45)*.56)*(.51+s.z*.64);
        c+=vec3(.16,.21,.24)*exp(-abs(q.x)*.5-abs(q.y-4.)*.15)*smoothstep(1.,4.,q.y);
+       float beam=abs(abs(q.x)-.78)/(.32+max(q.y,0.)*.21);
+       c+=vec3(.24,.39,.49)*front.y*exp(-beam*beam)*smoothstep(1.,3.,q.y)*(1.-smoothstep(4.,14.,q.y));
      }
    }
  }else if(kind==6){
@@ -1030,10 +1152,78 @@ void main(){
      return;
    }
  }
- float mist=smoothstep(24.,395.,dist);
- c=mix(c,haze(-V),mist*.92);
+ float mist=smoothstep(mix(24.,10.,front.y),mix(395.,79.,front.y),dist);
+ c+=front.z*(c*.28+vec3(.05,.07,.12));
+ c=mix(c,haze(-V),mist*(.92+.08*front.y));
  frag=vec4(c,1.);
 }`);
+// 粒子以世界坐标循环铺在镜头四周。一次实例绘制，深度测试让车、路和建筑自然遮挡。
+const particles=program(`
+uniform mat3 cam;uniform vec3 eye,velocity;uniform vec2 extent;
+uniform float time,wind,travel,amount;uniform highp int type;
+out vec2 corner;out vec4 color;
+vec3 seed(float id){
+ vec3 p=fract(vec3(id)*vec3(.1031,.1030,.0973));
+ p+=dot(p,p.yzx+33.33);
+ return fract((p.xxy+p.yzz)*p.zyx);
+}
+void main(){
+ float id=float(gl_InstanceID)+.5;
+ vec3 r=seed(id),s=seed(id+5241.5);
+ corner=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;
+ vec3 box=vec3(54.,23.,54.);
+ vec3 flow=vec3(wind*6.,-2.,wind*1.3);
+ float radius=.043;
+ vec3 tint=vec3(.87,.96,1.);
+ if(type==0){flow.y=-21.;radius=.022;tint=vec3(.68,.84,1.);}
+ if(type==2){flow=vec3(16.,-.8,5.);radius=.036;tint=vec3(1.,.72,.37);}
+ if(type==3){flow.y=.75;radius=.061;tint=mix(vec3(.28,1.,1.),vec3(1.,.47,1.),s.y);}
+ if(type==4){
+   flow.y=s.y<.45?-1.9:3.9;
+   tint=s.y<.45?vec3(.42,.36,.4):vec3(1.,.32+s.z*.34,.08);
+ }
+ flow*=.75+.54*s.x;
+ vec3 shift=flow*time;
+ if(type!=2)shift.xz=vec2(6.,1.3)*travel*(.75+.54*s.x);
+ if(type!=0)shift.xz+=vec2(sin(time+id),cos(time*1.7+id))*.74;
+ vec3 delta=mod(r*box+shift-eye,box)-box*.5;
+ vec3 p=delta*cam;
+ if(p.z<.55||p.z>27.||any(greaterThan(abs(p.xy),extent*p.z+1.5))){
+   gl_Position=vec4(2.,2.,2.,1.);return;
+ }
+ vec3 motion=(flow-velocity)*cam;
+ vec2 tail=(motion.xy-p.xy/p.z*motion.z)*(type==0?.012:type==2?.007:.001);
+ vec2 axis=normalize(tail+vec2(.00001,.00001));
+ float width=(radius*(.5+s.z)+.0008*p.z);
+ p.xy+=axis*corner.y*(width+min(length(tail),.65))+vec2(-axis.y,axis.x)*corner.x*width;
+ float fade=smoothstep(.7,3.,p.z)*(1.-smoothstep(17.,27.,length(delta)));
+ fade*=1.-smoothstep(9.,11.5,abs(delta.y));
+ color=vec4(tint,fade*amount*(.51+.49*s.y));
+ if(type==3||type==4)color.a*=.8+.2*sin(id+time*4.);
+ gl_Position=vec4(p.xy/extent,1.00053*p.z-.4001,p.z);
+}`,`
+in vec2 corner;in vec4 color;uniform highp int type;out vec4 frag;
+void main(){
+ float edge=1.-smoothstep(.09,1.,dot(corner,corner));
+ if(type==3)edge+=.37*exp(-abs(corner.x*corner.y)*41.);
+ frag=vec4(color.rgb,color.a*edge);
+}`);
+function drawWeather(){
+ const w=weather,amount=max(w.rain,w.snow,w.dust,w.stars,w.ash);
+ if(amount<.01)return;
+ const u=particles.u,type=w.rain?0:w.snow?1:w.dust?2:w.stars?3:4;
+ const quality=scale3D*(reduced.matches?.35:1);
+ const count=Math.round((touch?3600:5600)*quality*(.4+.6*amount));
+ gl.useProgram(particles.p);gl.bindVertexArray(null);
+ gl.uniformMatrix3fv(u.cam,false,cols(cam.r,cam.u,cam.f));
+ gl.uniform2f(u.extent,cam.ex,cam.ey);gl.uniform3fv(u.eye,eye);
+ gl.uniform3fv(u.velocity,mul(frame3D.f,hero.v));
+ gl.uniform1i(u.type,type);gl.uniform1f(u.time,w.time);gl.uniform1f(u.travel,w.travel);
+ gl.uniform1f(u.wind,w.wind);gl.uniform1f(u.amount,sqrt(amount)*(type===0?.78:1));
+ gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,type===3?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);
+ gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,count);
+ gl.disable(gl.BLEND);gl.depthMask(true);
+}
 // POST
 const blur=program(screenVS,`
 in vec2 uv;uniform sampler2D src;uniform vec2 stepSize;uniform bool first;out vec4 frag;
@@ -1048,9 +1238,12 @@ void main(){
 }`);
 const tone=program(screenVS,`
 in vec2 uv;uniform sampler2D src,glow;uniform float power;out vec4 frag;
+uniform float heat,time;
 void main(){
  vec2 p=uv-.5;
- vec3 color=texture(src,uv).rgb;
+ vec2 coord=uv;
+ if(heat>.001)coord.x+=.0024*heat*sin(uv.y*132.+time*6.+sin(uv.x*28.+time))*exp(-abs(uv.y-.56)*13.);
+ vec3 color=texture(src,coord).rgb;
  if(power>.025){
    vec2 q=p*power*dot(p,p);
    color.r=texture(src,uv+q*.016).r;color.b=texture(src,uv-q*.016).b;
@@ -1103,6 +1296,7 @@ function post(){
  }
  output(null);gl.useProgram(tone.p);
  sampler(tone.u.src,screen);sampler(tone.u.glow,lightB.tex,1);
+ gl.uniform1f(tone.u.time,seconds);gl.uniform1f(tone.u.heat,reduced.matches?0:weather.heat);
  gl.uniform1f(tone.u.power,reduced.matches?0:burst);gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function createAtlas(){
@@ -1131,6 +1325,15 @@ function createAtlas(){
  return tex;
 }
 const atlas=createAtlas();
+// 共享一张可平铺的单通道噪声纹理，替代逐像素生成多层随机数。
+const weatherMap=texture();
+{
+ const r=random(2036),pixels=Uint8Array.from({length:128*128},()=>floor(r()*256));
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,128,128,0,gl.RED,gl.UNSIGNED_BYTE,pixels);
+ for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.REPEAT);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);
+}
 // WORLD GEOMETRY
 const palette=new Map(),I=[...AX,...UP,...AZ];
 // 直接写入交错顶点缓冲，切关时避免构造数百万个普通数组元素再复制。
@@ -1467,9 +1670,13 @@ function drawScenery(pos,basis){
  }
 }
 const spots=new Float32Array(18);
+const mistTints=[[.39,.48,.67],[.67,.59,.61],[.57,.72,.83],[.86,.47,.21],[.45,.29,.76],[.64,.27,.18]];
 function setAtmosphere(u){
  gl.uniform3fv(u.horizon,course.horizon);gl.uniform3fv(u.zenith,course.zenith);
  gl.uniform1i(u.zone,courseIndex);
+ gl.uniform3fv(u.mistTint,mistTints[courseIndex]);
+ gl.uniform3f(u.front,weather.cloud,weather.fog,reduced.matches?0:weather.flash);
+ sampler(u.weatherMap,weatherMap,2);
 }
 function scenePass(reflect){
  const n=frame3D.u;
@@ -1480,10 +1687,13 @@ function scenePass(reflect){
  gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
  gl.useProgram(sky.p);gl.bindVertexArray(null);
  setAtmosphere(sky.u);gl.uniform1f(sky.u.time,seconds);
+ gl.uniform1f(sky.u.strike,weather.bolt);
+ gl.uniform1f(sky.u.cloudShift,weather.time*.0007+weather.travel*.002);
  gl.uniformMatrix3fv(sky.u.cam,false,basis);gl.uniform2f(sky.u.extent,cam.ex,cam.ey);
  gl.drawArrays(gl.TRIANGLES,0,3);
  gl.useProgram(city.p);const u=city.u;
  setAtmosphere(u);
+ gl.uniform3f(u.surface,weather.wet,weather.rain,weather.snow);
  gl.enable(gl.DEPTH_TEST);gl.uniformMatrix3fv(u.cam,false,basis);
  gl.uniform3fv(u.eye,pos);gl.uniform2f(u.extent,cam.ex,cam.ey);
  gl.uniform1f(u.t,seconds);gl.uniform1f(u.trackLen,L);
@@ -1516,7 +1726,7 @@ function drawGhost(){
 function render(){
  ghost=sampleGhost();camera();
  for(const c of cars)spots.set([c.x,c.d,Number(c.boost||c.power>0)],c.id*3);
- scenePass(true);scenePass(false);post();
+ scenePass(true);scenePass(false);drawWeather();post();
 }
 let safeTop=0,safeLeft=0,safeRight=0,padTop=0,padGap=0;
 function resize(){
@@ -1558,6 +1768,38 @@ function glow(x,y,r,col){
  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 const streaks=Array.from({length:82},(_,i)=>{const r=random(4123*i);return [r()*TAU,r(),r()]});
+// 雨滴只经过镜头两侧，避开前方赛道、弯道提示和转向区域。
+function lensRain(){
+ if(reduced.matches||weather.rain<.04||hero.v<12)return;
+ ctx.save();ctx.lineCap='round';
+ for(let i=0;i<24*scale3D;i++){
+   const [a,b,c]=streaks[i],d=mod(elapsed*(.45+b*.54)+c,1);
+   const x=(i%2?W:0)+(i%2?-1:1)*W*(.018+b*.14)*(1-d*d);
+   const y=H*(.14+a*.087+d*(.23-hero.v*.003));
+   const r=(.9+c*2.5)*min(1.3,H/520);
+   ctx.globalAlpha=sin(d*PI)*weather.rain*clamp(hero.v/55);
+   dot2(x,y,r,'#12254254');
+   ctx.beginPath();ctx.arc(x,y,r,.3,2.4);ctx.lineWidth=1;ctx.strokeStyle='#c6edffc4';ctx.stroke();
+   dot2(x-r*.3,y-r*.45,r*.25,'#ffffffcc');
+ }
+ ctx.restore();
+}
+function drawSpray(x,y,size,side,c,slide){
+ const spray=weather.wet*clamp((c.v-12)/62);
+ if(spray<.02||size<12||reduced.matches)return;
+ const width=size*(.65+slide*.46);
+ const px=x+side*size*.23,py=y+size*.33;
+ ctx.globalAlpha=spray;
+ glow(px,py,width,'#85d7ff52');
+ for(let i=0;i<14*scale3D;i++){
+   const [a,b,r]=streaks[i+c.id*8],t=mod(seconds*(2.8+b*1.8)+r,1);
+   const dx=(side*(.17+b*.65)-c.dx*.05)*width;
+   const dy=size*(.52*t*t-sin(t*PI)*(.09+a*.069));
+   ctx.globalAlpha=(1-t)*spray;
+   dot2(px+t*dx,py+dy,(.008+t*.024)*size,'#b6e7ffb5');
+ }
+ ctx.globalAlpha=1;
+}
 function exhaust(){
  ctx.save();ctx.globalCompositeOperation='lighter';
  for(const c of cars){
@@ -1569,6 +1811,7 @@ function exhaust(){
      if(z<1||z>90||x<-10||x>W+10)continue;
      const slide=c.id?0:abs(drift.angle);
      const size=H/(cam.ey*z*2),col=slide>.18?'#ff932e':colors[c.id][2];
+     drawSpray(x,y,size,v,c,slide);
      const l=(fast?1.47:.25+c.v*.0037+slide*.88)*(.96+.12*sin(seconds*54+v+c.id));
      const [u,b]=project(point(a,v*1.055,.36,-2.11-l));
      const q=size*.115;
@@ -1629,7 +1872,7 @@ function minimap(x,y,size){
 }
 // TELEMETRY
 function telemetry(){
- ctx.clearRect(0,0,W,H);exhaust();
+ ctx.clearRect(0,0,W,H);exhaust();lensRain();
  if(phase==='home')return;
  const narrow=W<660,low=H<535,mini=narrow||low||touch&&W<950;
  const m=max(safeLeft,mini?16:30),offset=max(0,safeTop-10);
@@ -1654,6 +1897,8 @@ function telemetry(){
  }
  const tx=narrow?m:W*.5,ty=narrow?72+offset:top-6;
  text(fmt(hero.finish||elapsed),tx,ty,narrow?17:low?20:28,white,narrow?'left':'center',800,true);
+ const wx=narrow?m+96:m,wy=narrow?ty:top+(mini?36:51);
+ text(weatherName(weather.id),wx,wy,mini?12:15,cyan,'left',750);
  if(trial){
    const delta=trialBest&&hero.d>=6?trialDelta():0;
    const comparison=!trialBest?'首次计时':abs(delta)<.005?'与最佳持平':(delta<0?'领先 ':'落后 ')+abs(delta).toFixed(2)+' s';
@@ -1678,7 +1923,13 @@ function telemetry(){
  if(!low)text('N₂O    '+Math.round(charge*100)+'%',barX,y+20,12,cyan,'center',800,true);
  if(touch)$('nitro').classList.toggle('empty',!hero.boost&&charge<=.14);
  if(phase==='count'){
-   text(clamp(Math.ceil(timeLeft),1,3),W*.5,H*.34,min(145,H*.25),white,'center',950,true);
+   const font=min(145,H*.25);
+   text(clamp(Math.ceil(timeLeft),1,3),W*.5,H*.34,font,white,'center',950,true);
+   // 结算页直接进入下一关时，也能在发车前看到完整预报。
+   const forecast=weather.mode==='auto'?forecastText():weatherName(weather.mode);
+   const x=W*.5,y=H*.34+font*.52+10,r=mini?118:145;
+   poly([[x-r+7,y-13],[x+r,y-13],[x+r-7,y+13],[x-r,y+13]],'#061225dc');
+   text(course.name+' · '+forecast,x,y,mini?12:15,white,'center',750);
  }else if(phase==='race'){
    const turn=turnAhead();
    const cue=turn?(turn.dir>0?'右':'左')+(turn.sharp?'急弯':'弯')+(turn.metres?'  '+turn.metres+' m':''):'';
@@ -1730,14 +1981,19 @@ function controls(){
    padTop=left.top;padGap=right.left-left.right;
  }
  app.classList.toggle('active',!home);
- $('pb').hidden=!pb;
- $('pb').innerHTML=pb?'<small>个人最佳</small>'+fmt(pb):'';
+ if(home){
+   const legacy=!pb&&raceClimate()==='auto'?readBest(recordKey('clear'))?.pb:0;
+   const best=pb||(Number.isFinite(legacy)&&legacy>0?legacy:0);
+   $('pb').hidden=!best;
+   $('pb').innerHTML=best?'<small>'+(pb?'个人最佳':'晴朗最佳')+'</small>'+fmt(best):'';
+ }
  dirty=true;
 }
 function announce(v){$('notice').textContent=v}
-// 原赛道沿用旧存档键，其他关卡按固定 ID 隔离成绩。
-const recordKey=()=>course.id==='port'?'nightshift-record-v1':'nightshift-record-v1-'+course.id;
-const trialKey=()=>'nightshift-trial-v1-'+course.id;
+// 晴朗沿用旧版物理和存档键。动态竞速独立存档，单圈计时只与同天气的影子比较。
+const suffix=id=>id==='clear'?'':'-weather-'+id;
+const recordKey=(id=raceClimate())=>'nightshift-record-v1'+(course.id==='port'?'':'-'+course.id)+suffix(id);
+const trialKey=()=>'nightshift-trial-v1-'+course.id+suffix(trialClimate());
 const records=new Map();
 function readBest(key){
  if(records.has(key))return records.get(key);
@@ -1748,6 +2004,7 @@ function saveBest(key,best){
  try{localStorage.setItem(key,JSON.stringify(best))}catch{}
 }
 function readRecord(){
+ showForecast();
  const best=readBest(recordKey()),run=readBest(trialKey());
  trialBest=validTrial(run)?run:null;
  showTrialTime();
@@ -1757,6 +2014,30 @@ function readRecord(){
 function showTrialTime(){
  $('trialBest').textContent=trialBest?fmt(trialBest.time):'';
 }
+const weatherIcons={
+ auto:'M6 17a4.5 4.5 0 1 1 1-9 6 6 0 0 1 11 1 4 4 0 0 1 0 8H6zM4 4 3 3m8 0V1M1 10h1',
+ clear:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ rain:'M5 14a4 4 0 0 1 1-8 6 6 0 0 1 12 1 3.6 3.6 0 0 1 1 7M9 13l-3 6m8-6-4 9m8-7-2 4',
+ storm:'M6 16a5 5 0 0 1 0-10 6 6 0 0 1 12 1 4.5 4.5 0 0 1 1 9M14 9l-6 7h5l-2 6 6-8h-5z',
+ snow:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3-2-1-4m12 0-1 4 3 2M4 13l3 2-1 4m12 0-1-4 3-2',
+ stars:'M10 3q1 9 8 10-7 1-8 9-1-8-8-9 7-1 8-10zM19 2v6m-3-3h6',
+ wind:'M3 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M4 16h10a3 3 0 1 1-3 3'
+};
+function showForecast(){
+ const mode=raceClimate(),p=climates[mode],icon=p?.storm?'storm':p?.snow?'snow':mode;
+ const detail=p?'抓地 '+Math.round((p.grip??1)*100)+'% · '+Math.round(p.entry??158)+' km/h 起漂':
+   forecastText();
+ $('weatherMode').textContent=weatherName(mode);$('forecast').textContent=detail;
+ $('weatherIcon').setAttribute('d',weatherIcons[icon]||weatherIcons.wind);
+ $('weather').setAttribute('aria-label',weatherName(mode)+'，'+detail+'。点击切换天气');
+ $('trialWeather').textContent=weatherName(trialClimate());
+}
+$('weather').onclick=()=>{
+ if(phase!=='home')return;
+ const options=[...new Set(['auto','clear',...course.forecast,...(course.extra||[])])];
+ selections.set(course.id,options[(options.indexOf(raceClimate())+1)%options.length]);
+ resetRace();readRecord();controls();synth.cue('click');
+};
 function choose(delta){
  if(phase!=='home'||$('guide').open)return;
  loadCourse(courseIndex+delta);resetRace();controls();synth.cue('click');
@@ -1789,7 +2070,7 @@ function pause(){
  if(phase!=='race'&&phase!=='count')return;
  previous=phase;phase='paused';release();synth.update(0,false,0,false);
  $('advance').hidden=true;
- $('caption').textContent='PIT STOP · '+course.name;$('result').textContent='比赛已暂停';
+ $('caption').textContent=course.name+' · '+weatherName(weather.id);$('result').textContent='比赛已暂停';
  $('resume').hidden=false;$('again').className='secondary';$('again').textContent=trial?'重新计时':'重新比赛';
  showStats([trial?['计时最佳',trialBest?fmt(trialBest.time):'首次计时']:['当前排名',rank+' / 6'],['已行驶',(hero.d/1000).toFixed(2)+' km'],['比赛用时',fmt(elapsed)]]);
  controls();$('panel').showModal();
@@ -1805,7 +2086,7 @@ function timeTrialResult(){
    trialBest={time:hero.finish,samples:trace};
    saveBest(trialKey(),trialBest);showTrialTime();
  }
- $('caption').textContent=course.name+' · 单圈计时';
+ $('caption').textContent=course.name+' · '+weatherName(weather.mode)+' · 单圈计时';
  const diff=old?(Math.round(hero.finish*1000)-Math.round(old.time*1000))/1000:0;
  $('result').textContent=!old?'首圈完成 · 影子已保存':diff===0?'与最佳持平':
    (record?'新纪录 · 快 ':'比最佳慢 ')+abs(diff).toFixed(3)+' 秒';
@@ -1823,7 +2104,7 @@ function raceResult(){
  const bestLap=min(...lapTimes),record=pb===0||hero.finish<pb;
  pb=record?hero.finish:pb;lapRecord=lapRecord?min(lapRecord,bestLap):bestLap;
  saveBest(recordKey(),{pb,lap:lapRecord});
- $('caption').textContent=course.name+' · '+(record?'NEW PERSONAL BEST':'FINISH');
+ $('caption').textContent=course.name+' · '+weatherName(weather.mode)+(record?' · 新纪录':' · 完赛');
  $('result').textContent=rank===1?'冠军 · 第 1 名':'冲线 · 第 '+rank+' 名';
  $('again').textContent='再跑一场';$('again').className='secondary';
  $('advance').hidden=false;
@@ -1951,6 +2232,7 @@ function loop(now){
  if(!active&&!dirty&&(phase!=='home'||reduced.matches||dt<1/30))return;
  lastTime=now;
  seconds+=min(.1,dt);
+ if(phase==='home'||phase==='count')moveWeather(min(.1,dt));
  if(active){
    update(min(dt,.24));
    if(now-qualityTime>1500&&dt>.037)slowFrames+=dt>.1?3:1;
