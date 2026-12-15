@@ -64,6 +64,10 @@ h1 span{color:var(--lime);margin-left:.04em}
 #distanceMode button[aria-pressed=true]{color:var(--lime);background:#d3ff371c;box-shadow:inset 0 -3px var(--lime)}
 #distanceMode button:focus-visible{outline-offset:-4px}
 #distanceMode button:hover{background-color:#9cc9ff20}
+#distanceMode button{flex-direction:column;gap:0;line-height:1.35}
+#distanceMode #cupButton{flex-direction:row;gap:5px;color:#ffda87;border-left:1px solid #accaff33}
+#cupButton svg{width:18px;height:18px}
+#cupButton.saved:after{content:'';width:6px;height:6px;background:var(--lime);border-radius:50%}
 #weather{margin-bottom:9px}
 #start{flex:1.23;justify-content:space-around}
 #start svg{width:28px;height:28px;stroke-width:2.35}
@@ -204,6 +208,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #garageButton{min-height:44px;padding:0 13px;gap:6px;border:1px solid #b9e8ff75;border-radius:24px;background:#081628ce;font-size:14px;white-space:nowrap}
 #garageButton svg{color:var(--lime)}
 #garageButton:hover,#garage button:not(.primary):hover{background-color:#23425b}
+@media(max-width:410px){#brand{font-size:14px;gap:6px}}
 @media(max-width:369px){#brand{font-size:0}#brand svg{width:42px}}
 #garage{position:absolute;inset:0;display:grid;grid-template-columns:1fr clamp(320px,31vw,410px);padding:var(--top) max(4vw,var(--right)) var(--bottom) max(4vw,var(--left));gap:2vw;background:linear-gradient(180deg,#05101e85,transparent 21%,transparent 74%,#03071191)}
 #showroom{display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -227,6 +232,11 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #modelSteps{margin:16px auto 0;display:flex;gap:5px;max-width:142px;transform:skew(-18deg)}
 #modelSteps i{flex:1;background:#546783;height:4px}
 #modelSteps .current{background:var(--lime);box-shadow:0 0 9px #d3ff3780}
+#ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+#ratings span{display:flex;justify-content:space-between;gap:2px;font-size:12px;color:#d1dfef;white-space:nowrap;padding-bottom:4px;background:linear-gradient(90deg,var(--cyan) var(--level),#324961 var(--level)) bottom/100% 3px no-repeat}
+#ratings b{color:white;font:italic 900 15px/18px Arial}
+#ratings .best{background-image:linear-gradient(90deg,var(--lime) var(--level),#324961 var(--level))}
+#ratings .best b{color:var(--lime)}
 .garageRow{justify-content:space-between;margin-top:21px;font-size:14px;font-weight:700}
 .garageRow output{font-size:12px;color:#abc2d8}
 .swatches{margin:4px -3px 0}
@@ -268,6 +278,83 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 }
 @media(max-width:650px) and (min-aspect-ratio:1/1){.garageHead strong,.inspect span{display:none}}
 @media(max-height:550px) and (max-aspect-ratio:1/1){#garage{gap:2px}.inspect{margin:0}.garageHead{margin:0}}
+@media(max-height:820px),(max-width:600px){#ratings{margin-top:9px}}
+@media(max-height:690px){#ratings{margin-top:4px;gap:7px}#ratings span{font-size:11px}#ratings b{font-size:13px}}
+@media(max-height:550px) and (max-aspect-ratio:1/1){#ratings{margin:0}#ratings span{padding:0;background:none}}
+/* 锦标赛报名和站间积分榜复用同一块面板，手机横屏将赛程和积分分栏。 */
+#series{width:min(460px,94vw);padding:0;background:transparent;border:none;box-shadow:none;overflow:auto;max-width:calc(100vw - 2 * max(var(--left),var(--right)))}
+#board{padding:22px;border-radius:16px;border:1px solid #9ec8f547;background:linear-gradient(145deg,#142943fa,#071224fc);font-variant-numeric:tabular-nums}
+.cupTabs,.cupActions{display:flex;gap:8px}
+#series button{margin:0;font-size:15px;letter-spacing:.02em;min-height:46px;padding:0 6px}
+.cupTabs button{border-radius:7px;background:#060e1f99;display:flex;flex-direction:column;gap:0;color:#bdd1e6}
+.cupTabs small{font-size:11px}
+.cupTabs button[aria-pressed=true]{color:var(--lime);background:#d3ff371a;box-shadow:inset 0 -2px var(--lime)}
+#series h2{font-size:22px;margin:9px 0 0}
+#cupInfo,#cupNote{font-size:13px;color:#cbdcf5;line-height:1.5;margin:2px 0 10px}
+#cupRoute{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#cupRoute span{font-size:12px;line-height:25px;text-align:center;color:#adc0d9;background:#040f20a1;border-radius:4px}
+#cupRoute .done{color:var(--cyan)}
+#cupRoute .upcoming{background:var(--lime);color:#081622;font-weight:800}
+#standings{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:10px 0}
+#standings th{font-size:12px;color:#aabfd6;font-weight:600}
+#standings tr{height:31px;border-bottom:1px solid #b7d6ff23}
+#standings :is(td,th){padding:0 5px}
+#standings :is(td,th):nth-last-child(-n+2){text-align:right}
+#standings td:first-child,#standings td:last-child{font:italic 850 16px Arial}
+#standings td:nth-child(3){font-size:12px;opacity:.82}
+#standings .player{background:#c5ff3217;color:var(--lime);font-weight:850}
+#standings .leader td:first-child{color:#ffda87}
+#cupQuit{flex:1}#cupRace{flex:2}
+#series.award{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:max(12px,var(--top)) max(4vw,var(--right)) max(12px,var(--bottom)) max(4vw,var(--left));grid-template-columns:1fr min(45vw,433px);gap:2vw}
+#series.award[open]{display:grid}
+#series.award::backdrop{background:transparent;backdrop-filter:none}
+#app.celebrating :is(#home,#shade,.top){visibility:hidden}
+#series.award #board{align-self:center;max-height:100%;overflow:auto}
+#winner{display:flex;flex-direction:column;text-align:center;min-height:0}
+#winner strong{color:#ffe299;font:italic 900 clamp(14px,2vw,25px) Arial;letter-spacing:.23em;margin-top:4vh}
+#winner span{font-weight:900;font-size:clamp(20px,3vw,36px);text-shadow:0 2px 8px #000}
+#prizeCar{flex:1;min-height:0}
+@media(prefers-reduced-motion:no-preference){
+ #series.award[open] #winner,#series.award[open] .leader{animation:prize .7s ease-out}
+ @keyframes prize{from{opacity:0;filter:brightness(1.8)}}
+}
+@media(max-aspect-ratio:1/1){
+ #series.award{grid-template-columns:1fr;grid-template-rows:minmax(120px,1fr) auto;gap:0;padding-inline:max(10px,var(--left)) max(10px,var(--right))}
+ #series.award #board{width:min(100%,446px);justify-self:center}
+ #winner strong{margin-top:0}
+}
+@media(max-height:770px),(max-width:410px){
+ #board{padding:12px 14px}
+ #series h2{font-size:19px;margin:5px 0 0}
+ #cupInfo,#cupNote{font-size:12px;margin:2px 0 6px}
+ #standings{font-size:13px;margin:5px 0}
+ #standings tr{height:26px}
+ #cupRoute span{line-height:21px;font-size:11px}
+ #series button{min-height:44px;font-size:14px}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+ #series:not(.award){width:min(710px,94vw)}
+ #series:not(.award) #board{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+ #series:not(.award) #standings{grid-row:1/4;grid-column:2;margin:0}
+ #series:not(.award) #cupNote{margin:0}
+ #series.award{grid-template-columns:1fr min(51vw,400px);padding-inline:max(10px,var(--left)) max(10px,var(--right))}
+ #series.award #cupRoute,#series.award .cupTabs small{display:none}
+ #series.award #standings tr{height:20px}
+ #series.award #standings{margin:0 0 4px}
+ #series.award #cupTitle{font-size:16px;margin-top:3px}
+ #series.award #cupInfo{margin:0 0 3px}
+ #series.award #board{padding:7px 11px}
+ #series.award #cupNote{display:none}
+}
+@media(max-height:675px) and (max-aspect-ratio:1/1){
+ #series.award #cupRoute,#series.award #cupNote{display:none}
+ #series.award #standings tr{height:23px}
+}
+@media(max-height:500px){
+ #series.award{padding-block:max(5px,var(--top)) max(5px,var(--bottom))}
+ #series #board{padding-block:7px}
+ #series #standings{margin-block:2px}
+}
 </style>
 </head>
 <body>
@@ -303,6 +390,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
         <div id="distanceMode" role="group" aria-label="竞速赛程">
           <button id="standard" aria-pressed="true">标准赛<small>2–3 分钟</small></button>
           <button id="sprint" aria-pressed="false">短局<small>约 1 分钟</small></button>
+          <button id="cupButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m5 9H7m5-5v5"/></svg>锦标赛</button>
         </div>
         <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 32"><path d="m6 8 8 8-8 8m10-16 8 8-8 8"/></svg></button>
         <button class="secondary" id="trial" title="单人跑一圈，挑战自己的最佳影子">
@@ -355,6 +443,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
         <button id="nextCar" aria-label="下一辆"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
       </div>
       <div id="modelSteps" aria-hidden="true"></div>
+      <div id="ratings" aria-label="赛车性能"></div>
       <div class="garageRow">车身涂装<output id="paintName"></output></div>
       <div class="swatches" id="paintList" role="group" aria-label="车漆"></div>
       <div class="garageRow">尾焰颜色<output id="flameName"></output></div>
@@ -393,9 +482,33 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
     </section>
     <section>
       <h3>天气与单圈计时</h3>
-      <p>计时跑 1 圈，使用基础漂移，无超频。影子按天气保存，动态时计时固定晴朗。C 换视角，P 暂停。</p>
+      <p>计时跑 1 圈，统一性能，基础漂移，无超频。影子按天气保存，动态时计时固定晴朗。C 换视角，P 暂停。</p>
     </section>
     <button class="primary" id="understood">准备好了</button>
+  </dialog>
+  <dialog id="series" aria-labelledby="cupTitle">
+    <div id="winner" hidden>
+      <strong>CHAMPION</strong><span id="champion"></span><div id="prizeCar"></div>
+    </div>
+    <div id="board">
+      <div>
+        <div class="cupTabs" role="group" aria-label="选择锦标赛">
+          <button id="miniCup">迷你锦标赛<small>3 站 · 6–9 分钟</small></button>
+          <button id="worldCup">世界锦标赛<small>6 站 · 12–18 分钟</small></button>
+        </div>
+        <h2 id="cupTitle" tabindex="-1"></h2><p id="cupInfo"></p>
+        <div id="cupRoute"></div>
+      </div>
+      <table id="standings" aria-label="车手积分榜">
+        <thead><tr><th>排名</th><th>车手</th><th>风格</th><th>本站</th><th>积分</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p id="cupNote"></p>
+      <div class="cupActions">
+        <button id="cupQuit" class="secondary">返回首页</button>
+        <button id="cupRace" class="primary"></button>
+      </div>
+    </div>
   </dialog>
   <dialog id="panel" aria-labelledby="result">
     <div class="eyebrow" id="caption"></div><h2 id="result"></h2>
@@ -567,6 +680,11 @@ const synth=(()=>{
     }else if(name==='impact'){
       note(master,t,'noise',980,.65,.28,.43,.002);
       note(master,t,'sine',155,38,.31,.42,.002);
+    }else if(name==='flyby'){
+      const pan=ctx.createStereoPanner();pan.connect(master);
+      pan.pan.setValueAtTime(drive.flyby*.85,t);pan.pan.linearRampToValueAtTime(0,t+.29);
+      note(pan,t,'noise',680,.65,.29,.35,.03);
+      note(pan,t,'sine',205,56,.26,.095);
     }else if(name==='pass'){
       note(master,t,'noise',2400,.9,.42,.19,.105);
       note(master,t,'triangle',590,116,.36,.105,.06);
@@ -821,9 +939,9 @@ const courses=[
 ];
 const WIDTH=10;
 let course,courseIndex,track,L,LAPS,pads,path2D,road,rails,buildings,bends;
-let sprint=false;
-const raceLaps=()=>sprint?course.short:course.laps;
-const raceLabel=()=>sprint?'短局':'标准赛';
+let sprint=false,cup=null;
+const raceLaps=()=>sprint&&!cup?course.short:course.laps;
+const raceLabel=()=>cup?'锦标赛 · 第 '+(cup.rounds.length+1)+' 站':sprint?'短局':'标准赛';
 let blue,pink;
 // 天气只在固定物理步进中演变。所有车手共享路况，暂停、换视角、画质变化均不改变赛程。
 const climates={
@@ -841,7 +959,7 @@ const climates={
 };
 const conditions=['rain','snow','dust','stars','ash','heat','storm','fog','cloud','wind','bonus'];
 const selections=new Map();
-const raceClimate=()=>selections.get(course.id)||'auto';
+const raceClimate=()=>cup?'auto':selections.get(course.id)||'auto';
 const trialClimate=()=>raceClimate()==='auto'?'clear':raceClimate();
 const weatherName=id=>id==='auto'?'动态天气':climates[id].name;
 const forecastText=()=>course.forecast.map(weatherName).join(' → ');
@@ -960,6 +1078,30 @@ const colors=[
  ['#7140e8','#d6bbff','#fa56ff'],['#ffaa25','#273046','#35bfff'],
  ['#27d7c4','#d2fcfa','#53ffcf'],['#26283b','#e5ad51','#ffc75c']
 ];
+// 车库展示与竞速物理共用一组评分。计时赛锁定白昼的基准参数，保留原有影子。
+let selected=0;
+const gridModel=(id,player)=>!id?player:id===player?0:id;
+const modelOf=c=>gridModel(c.id,selected);
+const setups=[
+ ['均衡','稳定易上手',85,85,85,85],
+ ['极速','直道极速高',99,88,74,79],
+ ['漂移','漂移升档快',82,85,90,99],
+ ['重装','碰撞损速少',92,80,78,76],
+ ['灵活','转向更灵敏',83,90,99,88],
+ ['超频','超频蓄能快',95,96,77,82]
+].map(([role,trait,v,a,h,d])=>({
+ role,trait,ratings:[v,a,h,d],speed:(v-85)*.21,accel:1+(a-85)*.015,
+ turn:1+(h-85)*.015,slide:1+(d-85)*.018,
+ armor:role==='重装'?.46:1,energy:role==='超频'?1.18:1
+}));
+const drivers=[
+ {name:'你',style:'自由'},
+ {name:'烈风',style:'进攻',lane:-2.2,pace:1.2,reach:42},
+ {name:'弧光',style:'漂移',lane:2.1,pace:-.7,reach:24},
+ {name:'铁壁',style:'防守',lane:0,pace:.6,reach:32},
+ {name:'流星',style:'抢带',lane:-3.6,pace:-1.4,reach:30},
+ {name:'夜隼',style:'追击',lane:3.6,pace:1,reach:26}
+];
 const keys=new Set(),held=new Map();
 function running(key){
  if(keys.has(key))return true;
@@ -980,7 +1122,7 @@ function driftTier(){
 }
 function gainEnergy(amount){
  if(trial||drive.left>0||drive.energy>=1)return;
- drive.energy=clamp(drive.energy+amount);
+ drive.energy=clamp(drive.energy+amount*hero.setup.energy);
  if(drive.energy===1){events.push('ready');say('超频就绪 · 再按氮气',1.55)}
 }
 // 只接受一次新的按下。提前长按不能抢起步，氮气用尽也能主动点燃已满的超频。
@@ -1028,7 +1170,10 @@ function checkPasses(){
    if(rival.gap>0&&gap<=0&&!hero.cool&&!rival.cool&&!rival.finish&&rival.passed!==lapTimes.length){
      rival.passed=lapTimes.length;
      const close=side>=2.83&&side<4.8;
-     if(close){drive.close++;charge=clamp(charge+.11);say('极限超车  +11%',1)}
+     if(close){
+       drive.close++;charge=clamp(charge+.11);say('极限超车  +11%',1);
+       drive.flyby=Math.sign(rival.x-hero.x);events.push('flyby');
+     }
      gainEnergy(close?.17:.065);
    }
    rival.gap=gap;
@@ -1036,7 +1181,7 @@ function checkPasses(){
 }
 let trial=false,trialBest=null,trace=[],ghost=null;
 const sampleStep=3;
-const yawOf=c=>clamp(c.dx*.009+c.steer*.052,-.21,.21)+(c.id?0:drift.angle*.41);
+const yawOf=c=>clamp(c.dx*.009+c.steer*.052,-.21,.21)+(c.id?c.slide*.33:drift.angle*.41);
 // 按距离存储通过时刻、横向位置、转向和车身偏航。每条赛道只保留最快一圈。
 // 赛道长度均为 6 的倍数，最后一个采样点恰好是终点。
 function sampleTrial(last,lastX,dt){
@@ -1076,39 +1221,66 @@ function resetRace(timed=false){
  trial=timed;LAPS=trial?1:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
  cars=(trial?colors.slice(0,1):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
-   v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0}));
+   v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0,slide:0,exitBoost:0}));
+ for(const c of cars)c.setup=setups[trial?0:modelOf(c)];
  hero=cars[0];elapsed=0;rank=cars.length;lapTimes=[];slip=hit=burst=0;
- drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0};
+ drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0,
+   rush:0,kick:0,flyby:0};
  resetWeather();
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0,apex:0,bend:0};
  charge=.64;msg='';msgEnd=0;events.length=0;timeLeft=3;
 }
 function pilot(c,dt){
- // 预判未来弯道，根据车距寻找可通过的路线。
- const i=c.id,k=ahead(c.d+38).k;
- const bend=max(abs(k),abs(ahead(c.d+64).k)*.9,abs(ahead(c.d).k)*.65);
- let target=(i%3-1)*4.6+sin(c.d*.023+i*4)*1.24+clamp(k*208,-2.6,2.6);
- const lane=mod(c.d,L);
- for(const [p,x] of pads)if(lane>p-52 && lane<p+10 && abs(c.x-x)<5.2)target=x;
+ const i=c.id,driver=drivers[i],s=c.setup,k=ahead(c.d+38).k,now=ahead(c.d).k;
+ const bend=max(abs(k),abs(ahead(c.d+64).k)*.9,abs(now)*.65);
+ let target=driver.lane+sin(c.d*.023+i*4)*1.24+clamp(k*208,-2.6,2.6);
+ // 每种策略先选线再避让。防守车只在后车还没接近时守内线，不横切并排车辆。
+ let front=null,back=null;
  for(const o of cars){
-   if(o===c)continue;
-   const gap=o.d-c.d;
-   if(gap>0&&gap<24&&abs(target-o.x)<3.65){
-     const side=c.x>o.x?1:-1;
-     target=o.x+side*4;
-     if(abs(target)>7.8)target=o.x-side*4;
-   }
+   if(c===o||o.finish)continue;
+   if(o.d>c.d&&(!front||o.d<front.d))front=o;
+   if(o.d<c.d&&(!back||o.d>back.d))back=o;
+ }
+ const gap=front?front.d-c.d:Infinity;
+ const attack=driver.style==='进攻'&&gap<42&&bend<.007;
+ const chase=driver.style==='追击',collect=driver.style==='抢带';
+ const tow=chase&&gap<38&&gap>14&&bend<.006;
+ if(driver.style==='漂移'){
+   const sliding=abs(now)>.005&&c.v>weather.entry&&!c.cool;
+   if(sliding)target=Math.sign(now)*4.8;
+   if(!sliding&&abs(c.slide)>.85&&abs(now)<.004)c.exitBoost=.8;
+   c.slide=mix(c.slide,sliding?Math.sign(now):0,dt*6);
+ }
+ c.exitBoost=max(0,c.exitBoost-dt);
+ if(driver.style==='防守'&&back&&c.d-back.d>10&&c.d-back.d<38)target=abs(k)>.003?Math.sign(k)*3.6:back.x*.75;
+ const lane=mod(c.d,L);
+ for(const [p,x] of pads){
+   if(lane>p-(collect?92:52)&&lane<p+10&&abs(c.x-x)<(collect?10:4.8))target=x;
+ }
+ if(tow)target=front.x;
+ else if(gap<driver.reach&&abs(target-front.x)<3.65){
+   const side=c.x>front.x?1:-1;
+   target=front.x+side*4.3;
+   if(abs(target)>7.5)target=front.x-side*4.3;
+ }
+ // 并排时保持横向间距，前车封住去路时提前收油。
+ for(const o of cars){
+   if(o===c||o.finish||abs(c.d-o.d)>8||abs(target-o.x)>3.5)continue;
+   target=o.x+(c.x>o.x?3.5:-3.5);
  }
  c.aim=clamp(target,-7,7);
- const goal=75+course.pace+2.17*i+2.6*sin(c.d*.018+i*1.62)-min(21,bend*1040);
- // 赛程加长后，掉队的对手分批用推进器追赶。只改变加速度目标，接近玩家时恢复原配速。
- const pursuit=clamp((hero.d-c.d-16-(5-i)*30)/108);
- const sprinting=bend<.0047&&sin((elapsed+i*3)*.57)>.68&&elapsed>6;
- c.boost=sprinting||pursuit>.24;
  c.steer=clamp((c.aim-c.x)*.26,-1,1);
- c.dx=mix(c.dx,c.steer*12+weather.gust,dt*4.6*weather.grip);
- const desired=goal+max(sprinting?11:0,pursuit*(28+(5-i)*1.8))+(c.power>0?19:0)-min(30,bend*1900)*(1-weather.grip);
- c.v+=clamp((desired-c.v)*2,-30,17.4+i*.86)*dt;
+ c.dx=mix(c.dx,c.steer*(attack?14:12)+weather.gust,dt*4.6*weather.grip*s.turn);
+ // 追击只调整目标速度。没有瞬移，弯道、天气和碰撞仍然限制车速。
+ const affinity=cos((i-courseIndex)*TAU/(drivers.length-1));
+ const pursuit=clamp((hero.d-c.d-(chase?28:46)+affinity*26)/110);
+ const sprinting=attack||c.exitBoost>0||bend<.0047&&sin((elapsed+i*3)*.57)>.68&&elapsed>6;
+ c.boost=sprinting||pursuit>.24;
+ const goal=84+course.pace+driver.pace+affinity*2+s.speed*.55+2.6*sin(c.d*.018+i*1.62);
+ const corner=min(21,bend*1020)*(1.2-s.turn*.2-abs(c.slide)*.34);
+ const desired=goal-corner+max(sprinting?11:tow?6:0,pursuit*30)+(c.power>0?19:0)-min(30,bend*1900)*(1-weather.grip);
+ const blocked=gap<11&&abs(c.x-front.x)<3.15;
+ c.v+=clamp(((blocked?min(desired,front.v-3):desired)-c.v)*2,-30,21*s.accel)*dt;
 }
 function endDrift(clean){
  if(!drift.dir)return;
@@ -1123,6 +1295,7 @@ function endDrift(clean){
  drift.dir=0;drift.lock=.24;
 }
 function human(c,dt){
+ const s=c.setup;
  const brake=running('brake'),left=running('left'),right=running('right');
  drive.brake=mix(drive.brake,Number(brake),dt*12);
  if(!trial)updateDrive(c,dt,brake);
@@ -1130,7 +1303,7 @@ function human(c,dt){
  const steer=left||right?Number(right)-Number(left):tapLeft>0?tapDir:0;
  tapLeft=max(0,tapLeft-dt);
  const k=ahead(c.d+4).k;
- c.steer=mix(c.steer,steer,dt*10);
+ c.steer=mix(c.steer,steer,dt*10*s.turn);
  // 入弯需要连续同向输入。较低的退出阈值可防止曲率波动造成反复切换。
  drift.lock=max(0,drift.lock-dt);
  if(drift.dir){
@@ -1144,7 +1317,7 @@ function human(c,dt){
  }
  if(drift.dir){
    const prev=driftTier();
-   drift.time+=dt;drift.distance+=c.v*dt;drift.total+=c.v*dt;
+   drift.time+=dt*s.slide;drift.distance+=c.v*dt;drift.total+=c.v*dt;
    const inside=c.x*drift.dir;
    drift.insideTime=inside>=2.3&&inside<=7.6?drift.insideTime+dt:0;
    drift.apex=max(drift.apex,drift.insideTime);
@@ -1161,13 +1334,17 @@ function human(c,dt){
  charge=clamp(charge+dt*((nitro?-.244:.023+slip*.15)+(drift.dir?.105*(1+weather.bonus):0)));
  gainEnergy(dt*(slip*.034+(drift.dir?.019:0)));
  const boost=nitro||c.power>0||overdrive;
+ // 用固定时间步平滑镜头反馈，暂停或改变渲染帧率时，视野和加速脉冲都不会跳变。
+ drive.rush=mix(drive.rush,clamp((c.v-48)/76),dt*4.5);
+ drive.kick=boost&&burst<.1?1:max(0,drive.kick-dt*3.4);
+ drive.flyby*=Math.exp(-7*dt);
  burst=mix(burst,boost?1:0,dt*6);
- const desired=brake?22:(overdrive?134.4:boost?(nitro&&c.power>0?112:103):78+slip*5)-slide*4;
+ const desired=brake?22:(overdrive?134.4:boost?(nitro&&c.power>0?112:103):78+slip*5)+s.speed-slide*(4/s.slide);
  const acceleration=overdrive?64:drive.start&&elapsed<.86?52:boost?37:21;
- c.v+=clamp((desired-c.v)*1.52,brake?-47:-19,acceleration)*dt;
+ c.v+=clamp((desired-c.v)*1.52,brake?-47:-19,acceleration*s.accel)*dt;
  // 漂移时保留侧向惯性，车头朝弯内偏转。靠近内侧护栏时减小转向，松手后平滑恢复抓地力。
  const sideForce=clamp(k*c.v*c.v*.083,-15.6,15.6);
- const grip=c.steer*(10.2+min(7,c.v*.078))-sideForce;
+ const grip=c.steer*(10.2+min(7,c.v*.078))*sqrt(s.turn)-sideForce;
  const carve=c.steer*(10.5-8*clamp(c.steer*c.x/6))-.62*sideForce;
  let lateral=mix(grip,carve,slide)+weather.gust;
  // 按预告提前转向时，越接近弯内护栏，转向增量越小。出弯留少许松手时间。
@@ -1177,7 +1354,7 @@ function human(c,dt){
  if(drift.guide>0&&lateral*drift.inside>0){
    lateral*=1-clamp((c.x*drift.inside-2.75)/3.55);
  }
- c.dx=mix(c.dx,lateral,dt*(brake?9:mix(6.8,3.8,slide)*weather.grip));
+ c.dx=mix(c.dx,lateral,dt*(brake?9:mix(6.8,3.8,slide)*weather.grip*s.turn));
 }
 function simulate(dt){
  const last=hero.d,lastX=hero.x;
@@ -1190,7 +1367,7 @@ function simulate(dt){
    if(abs(c.x)>8.42){
      c.x=Math.sign(c.x)*8.4;
      if(!c.cool){
-       c.v*=.76;c.cool=.8;c.push=-Math.sign(c.x)*11;
+       c.v*=1-.24*c.setup.armor;c.cool=.8;c.push=-Math.sign(c.x)*11;
        if(!c.id){endDrift(false);breakChain();hit=1;events.push('impact');c.power=0}
      }
      c.dx*=-.3;
@@ -1208,12 +1385,12 @@ function simulate(dt){
  }
  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
    const a=cars[i],b=cars[j],z=b.d-a.d,x=b.x-a.x;
-   if(abs(z)>4.1||abs(x)>2.83)continue;
+   if(a.finish||b.finish||abs(z)>4.1||abs(x)>2.83)continue;
    const push=(x>0?1:-1)*(2.83-abs(x))*.47;
    a.x=clamp(a.x-push,-8.4,8.4);b.x=clamp(b.x+push,-8.4,8.4);
    if(a.cool<=0&&b.cool<=0){
      const trailing=z>0?a:b;
-     trailing.v*=.905;a.cool=b.cool=.5;
+     trailing.v*=1-.095*trailing.setup.armor;a.cool=b.cool=.5;
      if(!i){endDrift(false);breakChain();events.push('impact');hit=.42}
    }
  }
@@ -1677,20 +1854,29 @@ void main(){
 }`);
 const tone=program(screenVS,`
 in vec2 uv;uniform sampler2D src,glow;uniform float power;out vec4 frag;
+uniform vec3 rush;
 uniform float heat,time;
 void main(){
  vec2 p=uv-.5;
  vec2 coord=uv;
+ // 超频脉冲只扭曲画面边缘，赛道中心和独立绘制的仪表保持清晰。
+ if(rush.y>.001){
+   float radius=length(p);
+   float wave=sin(radius*52.-time*20.)*smoothstep(.24,.64,radius);
+   coord+=p*wave*rush.y*.009;
+ }
  if(heat>.001)coord.x+=.0024*heat*sin(uv.y*132.+time*6.+sin(uv.x*28.+time))*exp(-abs(uv.y-.56)*13.);
  vec3 color=texture(src,coord).rgb;
  if(power>.025){
-   vec2 q=p*power*dot(p,p);
-   color.r=texture(src,uv+q*.016).r;color.b=texture(src,uv-q*.016).b;
-   for(int i=1;i<=4;i++)color+=texture(src,uv-q*float(i)*.024).rgb*.065;
+   vec2 ray=p-vec2(rush.x,.07);
+   vec2 q=ray*power*smoothstep(.18,.66,length(ray))*.38;
+   color.r=texture(src,coord+q*.016).r;color.b=texture(src,coord-q*.016).b;
+   for(int i=1;i<=4;i++)color+=texture(src,coord-q*float(i)*.024).rgb*.065;
    color/=1.26;
  }
  vec3 b=texture(glow,uv).rgb;
  color+=b*.39;
+ color+=vec3(.14,.055,.22)*rush.z*smoothstep(.32,.67,length(p));
  color*=1.06-.56*dot(p,p);
  color=pow(max(color,vec3(0.)),vec3(1.015,1.025,1.01));
  frag=vec4(color,1.);
@@ -1735,8 +1921,12 @@ function post(){
  }
  output(null);gl.useProgram(tone.p);
  sampler(tone.u.src,screen);sampler(tone.u.glow,lightB.tex,1);
- gl.uniform1f(tone.u.time,seconds);gl.uniform1f(tone.u.heat,reduced.matches||phase==='garage'?0:weather.heat);
- gl.uniform1f(tone.u.power,reduced.matches?0:burst);gl.drawArrays(gl.TRIANGLES,0,3);
+ const studio=phase==='garage'||!!prizeView;
+ gl.uniform1f(tone.u.time,seconds);gl.uniform1f(tone.u.heat,reduced.matches||studio?0:weather.heat);
+ const motion=reduced.matches||studio||phase==='home'||phase==='finish'?0:1;
+ const shift=motion*drift.angle*.058;
+ gl.uniform3f(tone.u.rush,shift,motion*drive.fx,motion*drive.kick);
+ gl.uniform1f(tone.u.power,motion*(burst*.92+drive.fx*.36));gl.drawArrays(gl.TRIANGLES,0,3);
 }
 function createAtlas(){
  const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
@@ -2059,8 +2249,7 @@ const bodies=fleet.map(()=>[]);
 const bodyFor=(model,lod)=>bodies[model][lod]??=makeRacer(model,lod);
 const finishes=[['原厂',null],['冰川白','#eaf1fa'],['曜石黑','#191d2b'],['绯红','#ee1b36'],['钴蓝','#176bfa'],['幻彩紫','#9846ed'],['流金','#ffb439']];
 const flames=[['原厂',null],['冰蓝','#36caff'],['熔橙','#ff6318'],['霓紫','#ce60ff'],['薄荷','#40ffbd'],['桃红','#ff2787']];
-let selected=0,custom=fleet.map(()=>[0,0]);
-const modelOf=c=>!c.id?selected:c.id===selected?0:c.id;
+let custom=fleet.map(()=>[0,0]);
 const finishOf=(i,pair)=>finishes[pair[0]][1]||colors[i][0];
 const flameOf=(i,pair)=>flames[pair[1]][1]||colors[i][2];
 function setRacerPass(pos,basis,studio=false){
@@ -2084,8 +2273,8 @@ function drawRacer(model,lod,a,pair,speed,brake,slide,thrust,over){
  gl.uniform3fv(u.origin,a.p);gl.uniformMatrix3fv(u.axes,false,cols(a.r,a.u,a.f));
  gl.bindVertexArray(mesh.vao);gl.drawArrays(gl.TRIANGLES,0,mesh.count);
 }
-function renderGarage(){
- const g=garageView,b=g.box,model=g.model,brake=g.mode===1?1:0;
+function renderGarage(g=garageView){
+ const b=g.box,model=g.model,brake=g.mode===1?1:0;
  const wave=reduced.matches?1:sin(seconds*1.62);
  const slide=g.mode===2?wave:0,over=g.mode===4?1:0;
  const thrust=g.mode>=3?1:g.mode===2?.55:0;
@@ -2143,14 +2332,17 @@ function camera(){
    forward=unit(sub(point(t,hero.x,1.23,0),eye));focal=mix(1.02,min(.62,1.4*W/H),angle);
  }else{
    const nose=noseView();
-   // 窄屏和大角度漂移时稍微拉远镜头，给车尾与仪表留出空间。
-   const z=nose?1.68:-8.35-burst*.93-angle*1.65-abs(drift.angle)*.85;
-   const strength=reduced.matches?0:hit*(Math.random()-.5);
-   eye=point(t,hero.x*(nose?1:.9)+strength*.21,(nose?1.37:3.36)+.22*strength+.24*angle,z);
+   // 跟车镜头向弯外移动，保持看向出弯点。车头视角不做横向摆动。
+   const motion=reduced.matches?0:1,slide=nose?0:drift.angle*motion;
+   const speed=drive.rush*motion,shake=motion*(drive.kick*.038+drive.fx*.012+hit*.14);
+   const z=nose?1.68:-8.35-motion*burst*.72-angle*1.65-abs(slide)*.88;
+   const side=hero.x*(nose?1:.9)-slide*mix(1.33,.79,angle)-drive.flyby*.16*motion;
+   const height=(nose?1.37:3.36)+.24*angle-speed*(nose?.1:.35);
+   eye=point(t,side+shake*sin(elapsed*104),height+shake*sin(elapsed*78),z);
    const look=at(d+(nose?18:15-angle*3));
-   const target=point(look,hero.x*.73,nose?.53:touch&&H<535?-.55:.52,0);
-   forward=unit(sub(target,eye));skyUp=unit(lerp(UP,t.u,.7));
-   focal=mix(.945,.71,angle)-(reduced.matches?0:.095*burst+.059*drive.fx);
+   const target=point(look,hero.x*.73+slide*.84,nose?.53:touch&&H<535?-.55:.52,0);
+   forward=unit(sub(target,eye));skyUp=unit(mv(lerp(UP,t.u,.7),t.r,slide*.043));
+   focal=mix(.96,.73,angle)-speed*.077-motion*(.067*burst+.046*drive.fx+.028*drive.kick);
  }
  right=unit(cross(skyUp,forward));
  const vertical=cross(forward,right);
@@ -2233,7 +2425,7 @@ function scenePass(reflect){
    const model=modelOf(car),lod=reflect?0:!car.id?2:distance<36?1:0;
    const od=car.id?0:drive.fx,brake=car.id?clamp(abs(car.steer)*1.5-.72):drive.brake;
    const thrust=car.boost||car.power>0?1:max(od,clamp(car.v*.0027));
-   drawRacer(model,lod,a,car.id?[0,0]:custom[model],car.v/112,brake,car.id?car.steer*.24:drift.angle,thrust,od);
+   drawRacer(model,lod,a,car.id?[0,0]:custom[model],car.v/112,brake,car.id?car.steer*.24+car.slide*.7:drift.angle,thrust,od);
  }
  if(!reflect&&ghost)drawGhost();
 }
@@ -2253,6 +2445,11 @@ function drawGhost(){
  gl.uniform1f(racer.u.ghostAlpha,0);gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
 }
 function render(){
+ if(prizeView){
+   const t=seconds-prizeView.start;
+   prizeView.yaw=reduced.matches?.78:1.12-.55*cos(t*.62)+.32*(1-Math.exp(-t));
+   renderGarage(prizeView);return;
+ }
  if(phase==='garage'){renderGarage();return}
  ghost=sampleGhost();camera();
  for(const c of cars)spots.set([c.x,visualDistance(c),Number(c.boost||c.power>0||!c.id&&drive.left>0)],c.id*3);
@@ -2260,6 +2457,7 @@ function render(){
 }
 let safeTop=0,safeLeft=0,safeRight=0,padTop=0,padGap=0;
 function resize(){
+ if(prizeView)prizeView.box=$('prizeCar').getBoundingClientRect();
  if(phase==='garage')garageView.box=$('turntable').getBoundingClientRect();
  W=max(1,app.clientWidth);H=max(1,app.clientHeight);
  touch=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0||W<780;
@@ -2344,8 +2542,8 @@ function exhaust(){
      const v=Math.sign(jx)||1,scale=width/.35;
      const [x,y,z]=project(point(a,jx,jy,jz-.052));
      if(z<1||z>90||x<-10||x>W+10)continue;
-     const slide=c.id?0:abs(drift.angle);
-     const size=H/(cam.ey*z*2)*scale,col=od?'#b265ff':slide>.18?spark:exhaustColor;
+     const slide=c.id?abs(c.slide):abs(drift.angle);
+     const size=H/(cam.ey*z*2)*scale,col=od?'#b265ff':!c.id&&slide>.18?spark:exhaustColor;
      drawSpray(x,y,size,v,c,slide);
      const l=(od?2.34:fast?1.47:.25+c.v*.0037+slide*.88)*(.96+.12*sin(seconds*54+v+c.id));
      const [u,b]=project(point(a,jx,jy,jz-.052-l));
@@ -2365,7 +2563,7 @@ function exhaust(){
          poly(arc,'#953effaa',4);poly(arc,'#e7c9ff',1.25);
        }
      }
-     if(slide>.1){
+     if(!c.id&&slide>.1){
        // 从两侧喷口沿弯道外侧甩出火花，方向跟随车身偏航。
        glow(x,y,size*.92*slide,spark+'75');
        for(let j=0;j<12;j++){
@@ -2381,14 +2579,14 @@ function exhaust(){
    }
  }
  if(phase!=='home'){
-   const speed=reduced.matches?0:clamp((hero.v-58)/52)+burst*.32+.58*drive.fx;
+   const speed=reduced.matches?0:drive.rush+burst*.32+.58*drive.fx;
    if(drive.fx>.01){
      ctx.globalAlpha=drive.fx*.36;
      for(const side of [0,W])glow(side,H*.55,min(W*.35,H*.6),'#752fffaa');
    }
    if(speed>.1)for(const [a,r,b] of streaks){
      const k=mod(seconds*(1+b)*1.1+r,1),distance=.37+k*.49;
-     const p=d=>[W*.5+cos(a)*W*d,H*.42+sin(a)*H*d];
+     const p=d=>[W*(.5+drift.angle*.058+cos(a)*d),H*(.43+sin(a)*d)];
      ctx.globalAlpha=clamp(k*b*speed*.54);
      poly([p(distance),p(distance+.024+.18*speed*k)],drive.left&&b<.66?'#cf97ff':b>.55?'#acfaff':'#fff',1+b);
    }
@@ -2453,9 +2651,31 @@ function powerGauge(x,y,mini){
  ctx.fillStyle='#66517a';ctx.fillRect(x,y+5,width,4);
  ctx.fillStyle=active?'#dcafff':'#be69ff';ctx.fillRect(x,y+5,width*ratio,4);
 }
+// 仅标出前方最近的一名对手。越靠近车身、转弯提示或屏幕边缘，标识越淡。
+function rivalTag(mini,top){
+ let rival;
+ for(const car of cars){
+   if(!car.id||car.finish||car.d<=hero.d||rival&&car.d>=rival.d)continue;
+   rival=car;
+ }
+ if(!rival)return;
+ const gap=rival.d-hero.d;
+ if(gap<7||gap>66)return;
+ const [x,y,z]=project(point(anchors[rival.id],0,1.95));
+ if(z<=0)return;
+ const w=mini?37:44,h=mini?10:12;
+ const fade=min((gap-7)/7,(66-gap)/20,(min(x,W-x)-w)/25,(y-top-2*h)/15);
+ if(fade<=0||y>H*.57)return;
+ const driver=drivers[rival.id];
+ ctx.save();ctx.globalAlpha=clamp(fade);ctx.shadowBlur=0;
+ poly([[x-w+4,y-2*h],[x+w,y-2*h],[x+w-4,y],[x-w,y]],'#071327df');
+ text(driver.name+' · '+driver.style,x,y-h,mini?11:13,white,'center',750);
+ poly([[x-4,y+1],[x+4,y+1],[x,y+5]],colors[modelOf(rival)][2]);
+ ctx.restore();
+}
 function telemetry(){
  ctx.clearRect(0,0,W,H);
- if(phase==='garage')return;
+ if(phase==='garage'||prizeView)return;
  exhaust();lensRain();
  if(phase==='home')return;
  if(finishProgress>=0){finishBanner();return}
@@ -2477,8 +2697,8 @@ function telemetry(){
    text(rank,m,top,mini?43:68,acid,'left',950,true);
    text('/ 6',m+(mini?32:48),top+5,mini?16:24,white,'left',800,true);
    const lx=m+(mini?76:120),lap=min(LAPS,1+floor(hero.d/L));
-   text('LAP',lx,top-9,12,dim,'left',800,true);
-   text(lap+' / '+LAPS,lx,top+11,mini?19:25,white,'left',900,true);
+   text(cup?'第 '+(cup.rounds.length+1)+'/'+cup.size+' 站':'LAP',lx,top-9,12,dim,'left',800,true);
+   text(lap+' / '+LAPS+(cup?' 圈':''),lx,top+11,mini?19:25,white,'left',900,true);
  }
  const tx=narrow?m:W*.5,ty=narrow?72+offset:top-6;
  text(fmt(hero.finish||elapsed),tx,ty,narrow?17:low?20:28,white,narrow?'left':'center',800,true);
@@ -2531,6 +2751,7 @@ function telemetry(){
    if(drift.dir)banner=(trial||!tier?'漂移':['','Ⅰ  漂移','Ⅱ  漂移','Ⅲ  漂移'][tier])+'  '+Math.round(drift.distance)+' m';
    const clearance=mini&&(!trial||narrow)?36:51;
    const by=max(top+clearance,H*(mini?.23:.205),touch&&W<540?offset+94+s:0);
+   if(!trial&&elapsed>1)rivalTag(mini,by+(mini?21:26));
    if(elapsed<.85)text(drive.start?'完美起步':'GO!',W*.5,H*.32,drive.start?min(42,W*.095,H*.10):min(H*.16,94),acid,'center',950,true);
    else if(banner){
      const x=W*.5,r=mini?78:108,h=mini?15:20;
@@ -2603,7 +2824,7 @@ function readBest(key){
 }
 function saveBest(key,best){
  records.set(key,best);
- try{localStorage.setItem(key,JSON.stringify(best))}catch{}
+ try{localStorage.setItem(key,JSON.stringify(best));return true}catch{return false}
 }
 // 只在确认选车时写入。历史成绩始终按原赛道、赛程和天气读取。
 const garageKey='nightshift-garage-v1';
@@ -2641,7 +2862,15 @@ function chooseCar(index){
  g.model=i;g.pair=g.drafts[i];
  $('modelCode').textContent=spec.code;
  $('modelName').textContent=spec.name;
- $('modelStyle').textContent=spec.style;
+ const s=setups[i];
+ $('modelStyle').textContent=s.role+'型 · '+s.trait;
+ $('modelName').title=spec.style;
+ $('ratings').replaceChildren(...s.ratings.map((value,j)=>{
+   const bar=document.createElement('span'),score=document.createElement('b');
+   score.textContent=value;bar.append(['极速','加速','操控','漂移'][j],score);
+   bar.style.setProperty('--level',value+'%');bar.classList.toggle('best',value>=95);
+   return bar;
+ }));
  $('modelSteps').replaceChildren(...fleet.map((_,k)=>{
    const bar=document.createElement('i');bar.classList.toggle('current',k===i);return bar;
  }));
@@ -2753,7 +2982,7 @@ $('weather').onclick=()=>{
  resetRace();readRecord();controls();synth.cue('click');
 };
 function choose(delta){
- if(phase!=='home'||$('guide').open)return;
+ if(phase!=='home'||$('guide').open||$('series').open)return;
  loadCourse(courseIndex+delta);resetRace();controls();synth.cue('click');
 }
 function start(timed=false){
@@ -2762,9 +2991,137 @@ function start(timed=false){
  controls();synth.cue('tick');announce('倒计时，准备起跑');
 }
 function home(){
- $('panel').close();release();resetRace();phase='home';
+ $('panel').close();release();
+ if(cup){
+   cup=null;
+   if(courseIndex!==returnCourse)loadCourse(returnCourse);else readRecord();
+ }
+ resetRace();phase='home';
  synth.update(0,false,0,false);controls();
 }
+// 锦标赛只保存各站的最终顺序，积分和同分顺序每次重算。两种赛制独立续赛。
+const cupPoints=[10,7,5,3,2,1],seasons=new Map(),temporary=new Set();
+let boardSize=3,returnCourse=0,prizeView=null;
+const cupKey=size=>'nightshift-cup-v1-'+size;
+const stageIndex=(series,n)=>mod(series.start+n*(series.size===3?2:1),courses.length);
+const completeCup=series=>series.rounds.length===series.size;
+function validCup(value,size){
+ return value?.size===size&&validIndex(value.start,courses)&&Array.isArray(value.rounds)&&
+   value.rounds.length<=size&&value.rounds.every(r=>
+     Array.isArray(r?.order)&&r.order.length===drivers.length&&new Set(r.order).size===drivers.length&&
+     r.order.every(id=>validIndex(id,drivers))&&Number.isFinite(r.time)&&r.time>0&&
+     validIndex(r.car,fleet)&&validIndex(r.paint,finishes)&&validIndex(r.flame,flames));
+}
+function newSeason(size){
+ return {size,start:cup?returnCourse:courseIndex,rounds:[]};
+}
+function updateCupBadge(){
+ const pending=[...seasons.values()].some(s=>!completeCup(s));
+ $('cupButton').classList.toggle('saved',pending);
+ $('cupButton').title=pending?'锦标赛 · 继续赛程':'锦标赛 · 3 站 / 6 站';
+ for(const size of [3,6]){
+   const s=seasons.get(size);
+   const status=!s?(size===3?'6–9 分钟':'12–18 分钟'):completeCup(s)?'已完赛':'续赛第 '+(s.rounds.length+1)+' 站';
+   $(size===3?'miniCup':'worldCup').querySelector('small').textContent=size+' 站 · '+status;
+ }
+}
+for(const size of [6,3]){
+ const saved=readBest(cupKey(size));
+ if(validCup(saved,size)){
+   seasons.set(size,saved);
+   if(!completeCup(saved))boardSize=size;
+ }
+}
+updateCupBadge();
+function saveCup(){
+ seasons.set(cup.size,cup);
+ if(saveBest(cupKey(cup.size),cup))temporary.delete(cup.size);else temporary.add(cup.size);
+ updateCupBadge();
+}
+function standings(series){
+ const table=drivers.map((driver,id)=>({id,total:0,gain:0}));
+ for(const round of series.rounds){
+   round.order.forEach((id,place)=>{
+     table[id].gain=cupPoints[place];table[id].total+=cupPoints[place];
+   });
+ }
+ return table.sort((a,b)=>b.total-a.total||b.gain-a.gain);
+}
+function scoreRound(){
+ // 玩家过线时锁定本站。已经过线的按插值时间排位，未过线的按赛道进度排位。
+ const order=cars.slice().sort((a,b)=>{
+   if(a.finish&&b.finish)return a.finish-b.finish;
+   return a.finish?-1:b.finish?1:b.d-a.d;
+ }).map(c=>c.id);
+ const [paint,flame]=custom[selected];
+ cup.rounds.push({order,time:hero.finish,car:selected,paint,flame});
+ saveCup();
+}
+function showSeries(size){
+ boardSize=size;
+ const panel=$('series'),series=seasons.get(size)||newSeason(size);
+ const n=series.rounds.length,last=series.rounds[n-1],done=completeCup(series);
+ const table=standings(series),place=table.findIndex(row=>!row.id)+1;
+ const next=courses[done?newSeason(size).start:stageIndex(series,n)];
+ $('miniCup').setAttribute('aria-pressed',String(size===3));
+ $('worldCup').setAttribute('aria-pressed',String(size===6));
+ $('cupTitle').textContent=done?'赛季结束 · 总排名第 '+place+' 名':
+   n?'第 '+n+' 站完成 · 总排名第 '+place+' 名':'第 1 站 · '+next.name;
+ $('cupInfo').textContent=last?
+   courses[stageIndex(series,n-1)].name+' · 第 '+(last.order.indexOf(0)+1)+' 名 · '+fmt(last.time):
+   fleet[selected].name+' · 标准圈数 · 动态天气 · 每站自动保存';
+ $('cupRoute').replaceChildren(...Array.from({length:size},(_,i)=>{
+   const node=document.createElement('span');
+   node.textContent=(i<n?'✓ ':two(i+1)+' ')+courses[stageIndex(series,i)].name;
+   node.className=i<n?'done':i===n?'upcoming':'';
+   return node;
+ }));
+ $('scores').replaceChildren(...table.map(({id,total,gain},i)=>{
+   const row=document.createElement('tr'),driver=drivers[id];
+   if(!id)row.classList.add('player');
+   if(!i&&n)row.classList.add('leader');
+   for(const text of [n?two(i+1):'–',driver.name,id?driver.style:setups[last?.car??selected].role,n?'+'+gain:'–',total]){
+     const td=document.createElement('td');td.textContent=text;row.append(td);
+   }
+   return row;
+ }));
+ const storage=temporary.has(size)?'仅本页保存，刷新会丢失进度。':n?'本届成绩已保存。':'';
+ $('cupNote').textContent=storage+'各名次得 '+cupPoints.join(' / ')+' 分。你冲线时锁定排名，同分看最近一站。';
+ $('cupRace').textContent=(done?'新一届':n?'下一站':'开始比赛')+' · '+next.name;
+ panel.classList.toggle('award',done);
+ $('winner').hidden=!done;prizeView=null;
+ app.classList.toggle('celebrating',done);
+ if(!panel.open)panel.showModal();
+ if(done){
+   const id=table[0].id,model=gridModel(id,last.car);
+   $('champion').textContent='总冠军 · '+drivers[id].name+' / '+fleet[model].name;
+   prizeView={model,pair:id?[0,0]:[last.paint,last.flame],mode:0,pitch:.32,zoom:1.04,
+     start:seconds,box:$('prizeCar').getBoundingClientRect()};
+ }
+ panel.scrollTop=$('board').scrollTop=0;
+ announce($('cupTitle').textContent);dirty=true;
+}
+function leaveSeries(){
+ $('series').close();app.classList.remove('celebrating');prizeView=null;dirty=true;
+ if(cup)home();
+ $('cupButton').focus({preventScroll:true});
+}
+function startRound(){
+ const saved=seasons.get(boardSize);
+ if(!cup)returnCourse=courseIndex;
+ $('series').close();app.classList.remove('celebrating');prizeView=null;
+ cup=saved&&!completeCup(saved)?saved:newSeason(boardSize);
+ if(!cup.rounds.length)saveCup();
+ const index=stageIndex(cup,cup.rounds.length);
+ if(index!==courseIndex)loadCourse(index);
+ start();
+}
+$('cupButton').onclick=()=>{release();showSeries(boardSize)};
+$('miniCup').onclick=()=>showSeries(3);
+$('worldCup').onclick=()=>showSeries(6);
+$('cupRace').onclick=startRound;
+$('cupQuit').onclick=leaveSeries;
+$('series').addEventListener('cancel',e=>{e.preventDefault();leaveSeries()});
 function showStats(rows){
  const el=$('stats');el.replaceChildren();
  for(const [key,val,diff] of rows){
@@ -2837,16 +3194,20 @@ function raceResult(){
  $('stats').append(laps,recap);
 }
 function finish(){
+ if(phase==='finish')return;
  phase='finish';release();synth.update(0,false,0,false);synth.cue('finish');
  $('resume').hidden=true;
- if(trial)timeTrialResult();else raceResult();
- announce($('result').textContent);controls();
- if(trial||reduced.matches){$('panel').showModal();return}
+ if(cup)scoreRound();else if(trial)timeTrialResult();else raceResult();
+ announce(cup?'本站第 '+rank+' 名':$('result').textContent);controls();
+ if(trial||reduced.matches){
+   if(cup)showSeries(cup.size);else $('panel').showModal();
+   return;
+ }
  finishProgress=0;$('skipFinish').hidden=false;
 }
 function showPodium(){
  $('skipFinish').hidden=true;finishProgress=1;
- if(!$('panel').open)$('panel').showModal();
+ if(cup)showSeries(cup.size);else if(!$('panel').open)$('panel').showModal();
  dirty=true;
 }
 $('skipFinish').onclick=showPodium;
@@ -2869,7 +3230,7 @@ $('sound').onclick=()=>{
 $('panel').addEventListener('cancel',ev=>{ev.preventDefault();if(phase==='paused')resume();else home()});
 const bind={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',KeyS:'brake',ArrowDown:'brake',Space:'nitro',ShiftLeft:'nitro',ShiftRight:'nitro'};
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||$('guide').open)return;
+ if(e.ctrlKey||e.altKey||e.metaKey||$('guide').open||$('series').open)return;
  const k=e.code;
  if(phase==='garage'){
    if(k==='Escape'){e.preventDefault();closeGarage(false)}
@@ -2979,7 +3340,7 @@ function loop(now){
  const active=phase==='count'||phase==='race';
  const dt=lastTime?max(0,(now-lastTime)/1000):0;
  const shot=phase==='finish'&&finishProgress>=0&&finishProgress<1;
- if(!active&&!shot&&!dirty&&((phase!=='home'&&phase!=='garage')||reduced.matches||dt<1/30))return;
+ if(!active&&!shot&&!dirty&&((phase!=='home'&&phase!=='garage'&&!prizeView)||reduced.matches||dt<1/30))return;
  lastTime=now;
  // 超频点火瞬间短暂放缓光效和镜头动画，比赛时钟和车辆仍按固定物理步长运行。
  const ignition=reduced.matches?0:clamp(1-(overdriveDuration-drive.left)/.35);
